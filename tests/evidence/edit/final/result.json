@@ -1,0 +1,651 @@
+{
+ "suite": "edit",
+ "label": "final",
+ "ranAt": "2026-12-04T00:20:21+09:00",
+ "environment": "Microsoft Edge 158.0.4370.45 (headless), Windows 10",
+ "connectionRetries": 0,
+ "results": [
+  {
+   "id": "E01",
+   "name": "새 브라우저에서 바로 편집기가 열림",
+   "criteria": [
+    "T03-C01"
+   ],
+   "input": "http://127.0.0.1:…/",
+   "method": "쿠키·저장소가 없는 새 브라우저 컨텍스트로 접속",
+   "expected": "로그인·인증 화면 없이 편집기가 보이고 외부 서버 요청이 없다",
+   "observed": [
+    {
+     "check": "편집 캔버스가 보임",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "비밀번호 입력칸 없음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "외부 요청 0건",
+     "ok": true,
+     "value": []
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "edit/final/01-first-screen.png"
+   ]
+  },
+  {
+   "id": "E02",
+   "name": "이미지·문구 도구가 첫 화면에 보임",
+   "criteria": [
+    "T03-C03"
+   ],
+   "input": "1366×768 화면",
+   "method": "첫 화면에서 요소 위치가 창 안에 있는지 확인",
+   "expected": "스크롤하지 않고 두 도구가 모두 보인다",
+   "observed": [
+    {
+     "check": "이미지 불러오기 버튼 첫 화면 안에 있음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "왼쪽 이미지 도구 첫 화면 안에 있음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "문구 추가 버튼 첫 화면 안에 있음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "왼쪽 텍스트 도구 첫 화면 안에 있음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "문구 입력칸 첫 화면 안에 있음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "PNG 다운로드 첫 화면 안에 있음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "문구 크기 입력이 첫 화면 안에 있음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "문구 색상 입력이 첫 화면 안에 있음",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "edit/final/01-first-screen.png"
+   ]
+  },
+  {
+   "id": "E03",
+   "name": "PNG 불러오기",
+   "criteria": [
+    "T03-C04"
+   ],
+   "input": "fixtures/photo.png (1200×900px)",
+   "method": "파일 선택으로 불러온 뒤 미리보기 픽셀 확인",
+   "expected": "이미지가 캔버스에 나타나고 기존 문구가 그 위에 남는다",
+   "observed": [
+    {
+     "check": "불러오기 성공 알림",
+     "ok": true,
+     "value": "이미지를 불러왔습니다. (1200×900px)"
+    },
+    {
+     "check": "왼쪽 아래 귀퉁이에 이미지(파랑)가 보임",
+     "ok": true,
+     "value": [
+      0,
+      0,
+      255,
+      255
+     ]
+    },
+    {
+     "check": "이미지가 맨 아래 레이어",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "기존 문구 유지",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "콘솔 오류 없음",
+     "ok": true,
+     "value": []
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "edit/final/E03.png"
+   ]
+  },
+  {
+   "id": "E04",
+   "name": "JPG 불러오기",
+   "criteria": [
+    "T03-C05"
+   ],
+   "input": "fixtures/photo.jpg (1200×900px)",
+   "method": "파일 선택으로 불러온 뒤 미리보기 픽셀 확인",
+   "expected": "이미지가 캔버스에 나타나고 기존 문구가 그 위에 남는다",
+   "observed": [
+    {
+     "check": "불러오기 성공 알림",
+     "ok": true,
+     "value": "이미지를 불러왔습니다. (1200×900px)"
+    },
+    {
+     "check": "왼쪽 아래 귀퉁이에 이미지(파랑)가 보임",
+     "ok": true,
+     "value": [
+      0,
+      0,
+      254,
+      255
+     ]
+    },
+    {
+     "check": "이미지가 맨 아래 레이어",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "기존 문구 유지",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "콘솔 오류 없음",
+     "ok": true,
+     "value": []
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "edit/final/E04.png"
+   ]
+  },
+  {
+   "id": "E05",
+   "name": "문구 위치 변경이 즉시 반영",
+   "criteria": [
+    "T03-C06"
+   ],
+   "input": "X 140, Y 500 입력 → 마우스로 (+60, -120)px 드래그",
+   "method": "숫자 입력과 드래그 직후 위치·픽셀 비교",
+   "expected": "입력·드래그하는 동안 미리보기가 바로 움직인다",
+   "observed": [
+    {
+     "check": "X 입력 반영",
+     "ok": true,
+     "value": 140
+    },
+    {
+     "check": "Y 입력 반영",
+     "ok": true,
+     "value": 499.9999999999999
+    },
+    {
+     "check": "드래그 도중에도 움직임",
+     "ok": true,
+     "value": {
+      "x": 170.00005121831293,
+      "y": 440.0000128045781,
+      "w": 940,
+      "h": 320.96
+     }
+    },
+    {
+     "check": "드래그 거리가 논리 좌표와 일치",
+     "ok": true,
+     "value": {
+      "x": 199.9999871954218,
+      "y": 380.0000256091563,
+      "w": 940,
+      "h": 320.96
+     }
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "edit/final/05-before.png",
+    "edit/final/05-after.png"
+   ]
+  },
+  {
+   "id": "E06",
+   "name": "문구 크기 변경이 즉시 반영",
+   "criteria": [
+    "T03-C07"
+   ],
+   "input": "80px 입력 → 슬라이더 한 칸 오른쪽",
+   "method": "입력 직후 픽셀 비교",
+   "expected": "미리보기 글자 크기가 바로 바뀐다",
+   "observed": [
+    {
+     "check": "숫자 입력 반영",
+     "ok": true,
+     "value": 80
+    },
+    {
+     "check": "슬라이더 반영",
+     "ok": true,
+     "value": 81
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "edit/final/06-size.png"
+   ]
+  },
+  {
+   "id": "E07",
+   "name": "문구 색상 변경이 즉시 반영",
+   "criteria": [
+    "T03-C08"
+   ],
+   "input": "견본 #FFC928 클릭 → #00ff88 직접 입력",
+   "method": "변경 직후 픽셀 비교",
+   "expected": "미리보기 글자 색이 바로 바뀐다",
+   "observed": [
+    {
+     "check": "견본 클릭 반영",
+     "ok": true,
+     "value": "#FFC928"
+    },
+    {
+     "check": "직접 입력 반영",
+     "ok": true,
+     "value": "#00FF88"
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "edit/final/07-color.png"
+   ]
+  },
+  {
+   "id": "E08",
+   "name": "글꼴·굵기·정렬·줄 간격·불투명도·영역 너비",
+   "criteria": [],
+   "input": "각 속성을 한 번씩 변경",
+   "method": "변경 직후 픽셀과 상태 비교",
+   "expected": "모두 미리보기에 반영된다",
+   "observed": [
+    {
+     "check": "굵기",
+     "ok": true,
+     "value": 300
+    },
+    {
+     "check": "글꼴",
+     "ok": true,
+     "value": "serif"
+    },
+    {
+     "check": "오른쪽 정렬",
+     "ok": true,
+     "value": "right"
+    },
+    {
+     "check": "줄 간격",
+     "ok": true,
+     "value": 1.8
+    },
+    {
+     "check": "불투명도",
+     "ok": true,
+     "value": 0.5
+    },
+    {
+     "check": "영역 너비",
+     "ok": true,
+     "value": 0.37037037037037035
+    }
+   ],
+   "status": "PASS",
+   "evidence": []
+  },
+  {
+   "id": "E09",
+   "name": "실행 취소와 다시 실행",
+   "criteria": [],
+   "input": "드래그 1회, Ctrl+Z, Ctrl+Y, 변경 70회",
+   "method": "이력 개수와 문서 비교",
+   "expected": "드래그는 이력 1개로 묶이고 이력은 50개를 넘지 않는다",
+   "observed": [
+    {
+     "check": "드래그 1회 = 이력 1개",
+     "ok": true,
+     "value": 1
+    },
+    {
+     "check": "실행 취소로 드래그 전과 같아짐",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "다시 실행",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "이력 최대 50개",
+     "ok": true,
+     "value": 50
+    }
+   ],
+   "status": "PASS",
+   "evidence": []
+  },
+  {
+   "id": "E10",
+   "name": "레이어 추가·순서·숨김·잠금·복제·삭제",
+   "criteria": [],
+   "input": "버튼과 끌어 놓기",
+   "method": "조작 뒤 레이어 목록 비교",
+   "expected": "각 조작이 해당 레이어에만 적용된다",
+   "observed": [
+    {
+     "check": "추가",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "한 칸 뒤로",
+     "ok": true,
+     "value": 8
+    },
+    {
+     "check": "숨김",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "잠금",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "끌어서 맨 앞으로",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "복제 뒤 삭제",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "status": "PASS",
+   "evidence": []
+  },
+  {
+   "id": "E11",
+   "name": "EXIF 방향 적용, 위치 정보 제거",
+   "criteria": [
+    "T03-C28"
+   ],
+   "input": "방향 태그 6과 가짜 GPS를 넣은 1200×900 JPEG",
+   "method": "편집 화면·JSON 속 이미지·다운로드 PNG를 각각 열어 EXIF 확인",
+   "expected": "세로로 바르게 보이고, 저장물 어디에도 EXIF·GPS가 없다",
+   "observed": [
+    {
+     "check": "입력 파일에는 GPS가 있음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "900×1200으로 회전",
+     "ok": true,
+     "value": [
+      900,
+      1200
+     ]
+    },
+    {
+     "check": "왼쪽 위가 파랑",
+     "ok": true,
+     "value": [
+      0,
+      0,
+      254,
+      255
+     ]
+    },
+    {
+     "check": "JSON 속 이미지 EXIF 0개",
+     "ok": true,
+     "value": {}
+    },
+    {
+     "check": "PNG EXIF·설명 0개",
+     "ok": true,
+     "value": "{}"
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "edit/final/11-exif.png"
+   ]
+  },
+  {
+   "id": "E12",
+   "name": "범위를 벗어난 입력과 HTML 문구",
+   "criteria": [
+    "T03-C16"
+   ],
+   "input": "크기 9999, 문구 2001자, <img onerror> 문구",
+   "method": "입력 뒤 문서와 안내 확인",
+   "expected": "잘못된 값은 반영되지 않고 이유가 보인다. HTML은 글자로만 다뤄진다",
+   "observed": [
+    {
+     "check": "크기는 이전 값 유지",
+     "ok": true,
+     "value": "크기: 8~400px 사이의 숫자를 입력해 주세요. 이전 값을 유지했습니다."
+    },
+    {
+     "check": "2001자는 반영하지 않고 안내",
+     "ok": true,
+     "value": "2,000자를 넘어 아직 반영하지 않았습니다. (2,001자)"
+    },
+    {
+     "check": "HTML이 요소로 만들어지지 않음",
+     "ok": true,
+     "value": []
+    }
+   ],
+   "status": "PASS",
+   "evidence": []
+  },
+  {
+   "id": "E13",
+   "name": "저장하지 않은 작업 보호",
+   "criteria": [
+    "T03-C16"
+   ],
+   "input": "문구를 바꾼 뒤 다른 디자인 선택, 새로고침",
+   "method": "확인 창·취소·실행 취소·새로고침 뒤 문서 비교",
+   "expected": "확인 없이 작업이 사라지지 않는다",
+   "observed": [
+    {
+     "check": "확인 창이 뜸",
+     "ok": true,
+     "value": "저장하지 않은 변경이 있습니다"
+    },
+    {
+     "check": "취소하면 그대로",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "열기를 고르면 교체",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "실행 취소로 되돌아옴",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "새로고침 뒤에도 작업 유지",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "edit/final/13-confirm.png"
+   ]
+  },
+  {
+   "id": "E14",
+   "name": "핸들 크기 조절·이미지 끌기·끌어다 놓기",
+   "criteria": [],
+   "input": "오른쪽 핸들 -80px, 오른쪽 아래 핸들 (-60,-60), 900×300 PNG 놓기, 이미지 오른쪽으로 끌기",
+   "method": "조작 전후 영역과 속성 비교",
+   "expected": "옆 핸들은 폭만, 모서리 핸들은 글자 크기까지 바꾸고 반대쪽 변은 고정된다. 놓은 파일이 추가되고 끌면 잘리는 위치가 바뀐다",
+   "observed": [
+    {
+     "check": "옆 핸들: 폭만 줄고 왼쪽 고정",
+     "ok": true,
+     "value": [
+      {
+       "x": 72,
+       "y": 606,
+       "w": 940,
+       "h": 320.96
+      },
+      {
+       "x": 72,
+       "y": 606,
+       "w": 788.951048951049,
+       "h": 481.43999999999994
+      }
+     ]
+    },
+    {
+     "check": "모서리 핸들: 글자 크기도 줄고 왼쪽 위 고정",
+     "ok": true,
+     "value": [
+      136,
+      116,
+      {
+       "x": 72,
+       "y": 606,
+       "w": 672.9288358700123,
+       "h": 410.64
+      }
+     ]
+    },
+    {
+     "check": "끌어다 놓은 이미지 추가",
+     "ok": true,
+     "value": "dropped"
+    },
+    {
+     "check": "이미지를 끌면 잘리는 위치 변경",
+     "ok": true,
+     "value": 0.17482512147276552
+    },
+    {
+     "check": "콘솔 오류 없음",
+     "ok": true,
+     "value": []
+    }
+   ],
+   "status": "PASS",
+   "evidence": []
+  },
+  {
+   "id": "E15",
+   "name": "저장 창에서 Enter로 저장",
+   "criteria": [],
+   "input": "Ctrl+S → 이름 입력 → Enter",
+   "method": "저장소 확인",
+   "expected": "저장 버튼을 누른 것과 같이 저장된다",
+   "observed": [
+    {
+     "check": "저장됨",
+     "ok": true,
+     "value": [
+      "엔터로 저장"
+     ]
+    }
+   ],
+   "status": "PASS",
+   "evidence": []
+  },
+  {
+   "id": "E16",
+   "name": "새로고침 뒤 저장 표시",
+   "criteria": [],
+   "input": "편집 없이 새로고침 / 저장 후 새로고침 / 편집 후 새로고침",
+   "method": "상단 저장 표시 확인",
+   "expected": "바꾼 것이 없으면 변경 표시가 없고, 바꿨을 때만 나온다",
+   "observed": [
+    {
+     "check": "편집 없음: 표시 없음",
+     "ok": true,
+     "value": ""
+    },
+    {
+     "check": "저장 직후: 저장됨",
+     "ok": true,
+     "value": "템플릿에 저장됨"
+    },
+    {
+     "check": "편집함: 변경 있음",
+     "ok": true,
+     "value": "저장 안 된 변경 있음"
+    }
+   ],
+   "status": "PASS",
+   "evidence": []
+  },
+  {
+   "id": "E17",
+   "name": "앱 파일을 받지 못했을 때 안내",
+   "criteria": [],
+   "input": "js/text.js 요청을 끊고 접속 → 연결 복구 후 새로고침 버튼",
+   "method": "화면 문구와 재시도 결과 확인",
+   "expected": "빈 화면 대신 이유와 새로고침 버튼이 나오고, 누르면 앱이 열린다",
+   "observed": [
+    {
+     "check": "이유 안내",
+     "ok": true,
+     "value": "연결이 끊겨 일부 파일을 받지 못했습니다. 새로고침하면 다시 시도합니다. 저장한 템플릿은 그대로 있습니다.\n\n새로고침"
+    },
+    {
+     "check": "새로고침 버튼으로 복구",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "edit/final/17-load-failed.png"
+   ]
+  }
+ ]
+}

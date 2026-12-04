@@ -1,0 +1,27 @@
+/* 기준은 1366×768 이상의 PC 화면이다. 좁은 창에서도 기능을 잃지 않게만 배치를 바꾼다. */
+@media (min-width: 1700px) {
+  body { grid-template-columns: 84px 320px minmax(0, 1fr) 330px; }
+  .design-grid { gap: 18px 14px; }
+  .design { grid-template-rows: 160px auto auto; }
+  .design .shot { height: 160px; }
+}
+@media (max-width: 1240px) {
+  body { grid-template-columns: 68px 232px minmax(0, 1fr) 268px; }
+  #stage-bar { flex-wrap: wrap; justify-content: center; }
+  #project-name { width: 160px; }
+  #stage-status span + span { display: none; }
+}
+@media (max-width: 900px) {
+  body {
+    grid-template: auto auto minmax(440px, 62vh) auto auto / minmax(0, 1fr);
+    grid-template-areas: "top" "rail" "work" "props" "panel";
+    height: auto; overflow: auto;
+  }
+  #topbar { flex-wrap: wrap; padding: 8px 12px; gap: 8px; }
+  .top-actions { margin-left: auto; }
+  .project { order: 3; flex: 1 1 100%; border: 0; padding: 0; }
+  #rail { flex-direction: row; overflow-x: auto; border: 0; border-bottom: 1px solid var(--border); }
+  #rail button { min-width: 64px; }
+  #panel, #props { border: 0; border-top: 1px solid var(--border); }
+  #props { grid-row: 4; }
+}
