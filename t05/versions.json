@@ -36,7 +36,22 @@
    "fixedTests": "코드 변경 없음"
   }
  ],
- "b": [],
+ "b": [
+  {
+   "tag": "t05-b-1",
+   "commit": "d1cf0d8282fc5bf6eee1c31dd17472e2ef8eef4f",
+   "at": "2026-12-06T00:24:33+09:00",
+   "summary": "선택 문구 자동 보정(#safe-fix), 위험 문구 일괄 보정(#safe-fix-all), 보정 불가·잠금 문구 예외 처리, 단일 실행 취소",
+   "fixedTests": "b-01 (PASS 10/FAIL 0)"
+  },
+  {
+   "tag": "t05-b-final",
+   "commit": null,
+   "at": null,
+   "summary": "t05-b-1 코드 + 공식 회차 b-01·회귀 검사 t05-b 증거·기록 갱신. 커밋 ID는 git rev-parse t05-b-final^{commit}",
+   "fixedTests": "코드 변경 없음"
+  }
+ ],
  "entryFormat": {
   "tag": "t05-a-1",
   "commit": "전체 40자리",

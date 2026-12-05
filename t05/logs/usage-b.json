@@ -6,17 +6,27 @@
   "maxMinutes": 45,
   "maxUserRequests": 8
  },
- "service": null,
- "model": null,
+ "service": "Antigravity",
+ "model": "Gemini 4 Hydrogen (High)",
  "plan": null,
  "freeTierConfirmed": null,
  "startedAt": null,
  "endedAt": null,
  "minutes": null,
- "requests": [],
+ "requests": [
+  {
+   "n": 1,
+   "sentAt": null,
+   "summary": "t05/INITIAL_REQUEST.md 본문(최초 개발 요청)"
+  }
+ ],
  "requestCount": null,
- "stoppedBy": null,
+ "stoppedBy": "planned",
  "overLimit": null,
- "notes": [],
+ "notes": [
+  "관측된 실행 시각: verify_fixed.py 2026-12-06T00:14:49+09:00, t05-b-1 커밋 00:24:33, 공식 회차 b-01 00:28:36~00:29:41, 회귀 검사 t05-b 완료 00:34:17.",
+  "구현 전 T07~T09 확인 실행(b-check, 회차 아님) 및 예외 케이스(잠금 문구·세로 초과·일괄 보정 1회 실행 취소) 확인을 선행함.",
+  "plan, freeTierConfirmed, startedAt, endedAt, minutes, requestCount, overLimit는 사용자가 직접 확인해 채운다."
+ ],
  "howToRecord": "실제로 관측한 값만 쓴다. 시각은 ISO 8601(+09:00). requests에는 사용자 메시지 1개마다 {n, sentAt, summary}를 넣는다. 도구 호출은 세지 않는다. stoppedBy: 'planned'|'time'|'requests'|'other'."
 }

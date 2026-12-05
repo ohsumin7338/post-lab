@@ -1,0 +1,205 @@
+{
+ "suite": "preview",
+ "label": "t05-b",
+ "ranAt": "2026-12-06T00:32:20+09:00",
+ "environment": "Microsoft Edge 158.0.4370.61 (headless), Windows 10",
+ "connectionRetries": 0,
+ "results": [
+  {
+   "id": "P-1x1",
+   "name": "1:1 미리보기와 다운로드 일치",
+   "criteria": [
+    "T03-C11"
+   ],
+   "input": "photo.jpg(확대 130%, 위치 35/-60, 밝기 -25) + 네 귀퉁이 문구 + 줄바꿈 검사 문구",
+   "method": "화면 Canvas 픽셀과 내려받은 PNG의 디코딩 픽셀을 전부 비교하고, 화면 스크린샷과도 대조",
+   "expected": "1080×1080px PNG이고 모든 픽셀이 같다. 선택 테두리는 파일에 없다",
+   "observed": [
+    {
+     "check": "파일 크기",
+     "ok": true,
+     "value": "1080×1080 PNG (새 디자인_1080x1080.png)"
+    },
+    {
+     "check": "다른 픽셀 0개",
+     "ok": true,
+     "value": "0 / 1,166,400"
+    },
+    {
+     "check": "검사 문구가 여러 줄로 자동 줄바꿈됨",
+     "ok": true,
+     "value": [
+      "가장자리 검사 ABC 123",
+      "줄바꿈이 같은 곳에서",
+      "일어나는지 보는 긴 문장입니다",
+      "preview와 download가",
+      "같아야 합니다"
+     ]
+    },
+    {
+     "check": "내려받을 때 선택 테두리가 화면에 있었음(파일에는 없음)",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "화면 스크린샷과 배치 일치(평균 차이 3 미만)",
+     "ok": true,
+     "value": "0.96 / 255"
+    },
+    {
+     "check": "콘솔 오류 없음",
+     "ok": true,
+     "value": []
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "preview/t05-b/1x1-screen.png",
+    "preview/t05-b/1x1-preview.png",
+    "preview/t05-b/1x1-download.png",
+    "preview/t05-b/1x1-compare.png"
+   ]
+  },
+  {
+   "id": "P-4x5",
+   "name": "4:5 미리보기와 다운로드 일치",
+   "criteria": [
+    "T03-C12"
+   ],
+   "input": "photo.jpg(확대 130%, 위치 35/-60, 밝기 -25) + 네 귀퉁이 문구 + 줄바꿈 검사 문구",
+   "method": "화면 Canvas 픽셀과 내려받은 PNG의 디코딩 픽셀을 전부 비교하고, 화면 스크린샷과도 대조",
+   "expected": "1080×1350px PNG이고 모든 픽셀이 같다. 선택 테두리는 파일에 없다",
+   "observed": [
+    {
+     "check": "파일 크기",
+     "ok": true,
+     "value": "1080×1350 PNG (새 디자인_1080x1350.png)"
+    },
+    {
+     "check": "다른 픽셀 0개",
+     "ok": true,
+     "value": "0 / 1,458,000"
+    },
+    {
+     "check": "검사 문구가 여러 줄로 자동 줄바꿈됨",
+     "ok": true,
+     "value": [
+      "가장자리 검사 ABC 123",
+      "줄바꿈이 같은 곳에서",
+      "일어나는지 보는 긴 문장입니다",
+      "preview와 download가",
+      "같아야 합니다"
+     ]
+    },
+    {
+     "check": "내려받을 때 선택 테두리가 화면에 있었음(파일에는 없음)",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "화면 스크린샷과 배치 일치(평균 차이 3 미만)",
+     "ok": true,
+     "value": "2.38 / 255"
+    },
+    {
+     "check": "콘솔 오류 없음",
+     "ok": true,
+     "value": []
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "preview/t05-b/4x5-screen.png",
+    "preview/t05-b/4x5-preview.png",
+    "preview/t05-b/4x5-download.png",
+    "preview/t05-b/4x5-compare.png"
+   ]
+  },
+  {
+   "id": "P-9x16",
+   "name": "9:16 미리보기와 다운로드 일치",
+   "criteria": [
+    "T03-C13"
+   ],
+   "input": "photo.jpg(확대 130%, 위치 35/-60, 밝기 -25) + 네 귀퉁이 문구 + 줄바꿈 검사 문구",
+   "method": "화면 Canvas 픽셀과 내려받은 PNG의 디코딩 픽셀을 전부 비교하고, 화면 스크린샷과도 대조",
+   "expected": "1080×1920px PNG이고 모든 픽셀이 같다. 선택 테두리는 파일에 없다",
+   "observed": [
+    {
+     "check": "파일 크기",
+     "ok": true,
+     "value": "1080×1920 PNG (새 디자인_1080x1920.png)"
+    },
+    {
+     "check": "다른 픽셀 0개",
+     "ok": true,
+     "value": "0 / 2,073,600"
+    },
+    {
+     "check": "검사 문구가 여러 줄로 자동 줄바꿈됨",
+     "ok": true,
+     "value": [
+      "가장자리 검사 ABC 123",
+      "줄바꿈이 같은 곳에서",
+      "일어나는지 보는 긴 문장입니다",
+      "preview와 download가",
+      "같아야 합니다"
+     ]
+    },
+    {
+     "check": "내려받을 때 선택 테두리가 화면에 있었음(파일에는 없음)",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "화면 스크린샷과 배치 일치(평균 차이 3 미만)",
+     "ok": true,
+     "value": "2.47 / 255"
+    },
+    {
+     "check": "콘솔 오류 없음",
+     "ok": true,
+     "value": []
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "preview/t05-b/9x16-screen.png",
+    "preview/t05-b/9x16-preview.png",
+    "preview/t05-b/9x16-download.png",
+    "preview/t05-b/9x16-compare.png"
+   ]
+  },
+  {
+   "id": "P-ratio",
+   "name": "화면비 왕복",
+   "criteria": [],
+   "input": "1:1 → 4:5 → 9:16 → 1:1",
+   "method": "문서와 픽셀을 처음과 비교",
+   "expected": "이미지 초점이 유지되고 돌아오면 처음과 같다",
+   "observed": [
+    {
+     "check": "초점(가로 위치 80%) 유지",
+     "ok": true,
+     "value": {
+      "4:5": 0.8,
+      "9:16": 0.8,
+      "1:1": 0.8
+     }
+    },
+    {
+     "check": "문서 동일",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "픽셀 동일",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "status": "PASS",
+   "evidence": []
+  }
+ ]
+}

@@ -1,0 +1,427 @@
+{
+ "suite": "json",
+ "label": "t05-b",
+ "ranAt": "2026-12-06T00:32:43+09:00",
+ "environment": "Microsoft Edge 158.0.4370.61 (headless), Windows 10",
+ "connectionRetries": 0,
+ "results": [
+  {
+   "id": "J1",
+   "name": "정상 JSON 가져오기",
+   "criteria": [
+    "T03-C22"
+   ],
+   "input": "fixtures/valid.postlab.json (다른 브라우저 프로필에서 내보낸 파일)",
+   "method": "가져온 뒤 원본 템플릿·문서·픽셀과 비교",
+   "expected": "이미지·문구·레이어·편집 상태가 원본과 같게 복원된다",
+   "observed": [
+    {
+     "check": "성공 알림",
+     "ok": true,
+     "value": "템플릿 1개를 가져왔습니다."
+    },
+    {
+     "check": "템플릿이 원본과 동일(ID·레이어·이미지 해시)",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "열었을 때 문서 동일",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "미리보기 픽셀 동일",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "기존 템플릿 유지",
+     "ok": true,
+     "value": 2
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "json/t05-b/1-valid.png",
+    "json/t05-b/1-valid-opened.png"
+   ]
+  },
+  {
+   "id": "J2",
+   "name": "구문 오류 JSON",
+   "criteria": [
+    "T03-C23"
+   ],
+   "input": "fixtures/invalid-syntax.json",
+   "method": "가져오기 전후 저장소와 편집 중인 문서를 전부 비교",
+   "expected": "저장 전에 거부하고 이유를 보여 준다. 기존 템플릿은 그대로다",
+   "observed": [
+    {
+     "check": "거부와 이유",
+     "ok": true,
+     "value": "가져오지 않았습니다. JSON 문법 오류입니다. 4번째 줄 근처의 괄호·쉼표·따옴표를 확인해 주세요."
+    },
+    {
+     "check": "패널에도 이유가 남음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "템플릿 개수·ID·내용·이미지 동일",
+     "ok": true,
+     "value": [
+      "59144ba8",
+      "5c4e98a5"
+     ]
+    },
+    {
+     "check": "편집 중인 문서 동일",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "json/t05-b/2-syntax.png"
+   ]
+  },
+  {
+   "id": "J3",
+   "name": "필수 항목이 빠진 JSON",
+   "criteria": [
+    "T03-C24"
+   ],
+   "input": "fixtures/invalid-missing-layers.json",
+   "method": "가져오기 전후 저장소와 편집 중인 문서를 전부 비교",
+   "expected": "저장 전에 거부하고 이유를 보여 준다. 기존 템플릿은 그대로다",
+   "observed": [
+    {
+     "check": "거부와 이유",
+     "ok": true,
+     "value": "가져오지 않았습니다. templates[0]: 필수 항목 'layers'이(가) 빠졌습니다."
+    },
+    {
+     "check": "패널에도 이유가 남음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "템플릿 개수·ID·내용·이미지 동일",
+     "ok": true,
+     "value": [
+      "59144ba8",
+      "5c4e98a5"
+     ]
+    },
+    {
+     "check": "편집 중인 문서 동일",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "json/t05-b/3-missing.png"
+   ]
+  },
+  {
+   "id": "J4",
+   "name": "값의 범위 초과",
+   "criteria": [],
+   "input": "fixtures/invalid-range.json",
+   "method": "가져오기 전후 저장소와 편집 중인 문서를 전부 비교",
+   "expected": "저장 전에 거부하고 이유를 보여 준다. 기존 템플릿은 그대로다",
+   "observed": [
+    {
+     "check": "거부와 이유",
+     "ok": true,
+     "value": "가져오지 않았습니다. templates[0].layers[9].fontSize: 8~600 사이의 숫자여야 합니다."
+    },
+    {
+     "check": "패널에도 이유가 남음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "템플릿 개수·ID·내용·이미지 동일",
+     "ok": true,
+     "value": [
+      "59144ba8",
+      "5c4e98a5"
+     ]
+    },
+    {
+     "check": "편집 중인 문서 동일",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "json/t05-b/4-rejected.png"
+   ]
+  },
+  {
+   "id": "J5",
+   "name": "외부 이미지 주소",
+   "criteria": [],
+   "input": "fixtures/invalid-external-url.json",
+   "method": "가져오기 전후 저장소와 편집 중인 문서를 전부 비교",
+   "expected": "저장 전에 거부하고 이유를 보여 준다. 기존 템플릿은 그대로다",
+   "observed": [
+    {
+     "check": "거부와 이유",
+     "ok": true,
+     "value": "가져오지 않았습니다. templates[0].assets[0].data: 파일 안에 담긴 PNG·JPEG 데이터만 허용합니다. 외부 이미지 주소는 쓸 수 없습니다."
+    },
+    {
+     "check": "패널에도 이유가 남음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "템플릿 개수·ID·내용·이미지 동일",
+     "ok": true,
+     "value": [
+      "59144ba8",
+      "5c4e98a5"
+     ]
+    },
+    {
+     "check": "편집 중인 문서 동일",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "json/t05-b/5-rejected.png"
+   ]
+  },
+  {
+   "id": "J6",
+   "name": "손상된 이미지",
+   "criteria": [],
+   "input": "fixtures/invalid-broken-image.json",
+   "method": "가져오기 전후 저장소와 편집 중인 문서를 전부 비교",
+   "expected": "저장 전에 거부하고 이유를 보여 준다. 기존 템플릿은 그대로다",
+   "observed": [
+    {
+     "check": "거부와 이유",
+     "ok": true,
+     "value": "가져오지 않았습니다. templates[0].assets[0]: 파일이 손상되어 열 수 없습니다. (PNG 데이터가 중간에 끊겼습니다)"
+    },
+    {
+     "check": "패널에도 이유가 남음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "템플릿 개수·ID·내용·이미지 동일",
+     "ok": true,
+     "value": [
+      "59144ba8",
+      "5c4e98a5"
+     ]
+    },
+    {
+     "check": "편집 중인 문서 동일",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "json/t05-b/6-rejected.png"
+   ]
+  },
+  {
+   "id": "J7",
+   "name": "알 수 없는 항목",
+   "criteria": [],
+   "input": "fixtures/invalid-unknown-key.json",
+   "method": "가져오기 전후 저장소와 편집 중인 문서를 전부 비교",
+   "expected": "저장 전에 거부하고 이유를 보여 준다. 기존 템플릿은 그대로다",
+   "observed": [
+    {
+     "check": "거부와 이유",
+     "ok": true,
+     "value": "가져오지 않았습니다. templates[0].layers[9].onclick: 알 수 없는 항목입니다."
+    },
+    {
+     "check": "패널에도 이유가 남음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "템플릿 개수·ID·내용·이미지 동일",
+     "ok": true,
+     "value": [
+      "59144ba8",
+      "5c4e98a5"
+     ]
+    },
+    {
+     "check": "편집 중인 문서 동일",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "json/t05-b/7-rejected.png"
+   ]
+  },
+  {
+   "id": "J8",
+   "name": "지원하지 않는 스키마 버전",
+   "criteria": [],
+   "input": "fixtures/invalid-version.json",
+   "method": "가져오기 전후 저장소와 편집 중인 문서를 전부 비교",
+   "expected": "저장 전에 거부하고 이유를 보여 준다. 기존 템플릿은 그대로다",
+   "observed": [
+    {
+     "check": "거부와 이유",
+     "ok": true,
+     "value": "가져오지 않았습니다. 지원하지 않는 스키마 버전입니다. (파일: 99, 지원: 1)"
+    },
+    {
+     "check": "패널에도 이유가 남음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "템플릿 개수·ID·내용·이미지 동일",
+     "ok": true,
+     "value": [
+      "59144ba8",
+      "5c4e98a5"
+     ]
+    },
+    {
+     "check": "편집 중인 문서 동일",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "json/t05-b/8-rejected.png"
+   ]
+  },
+  {
+   "id": "J9",
+   "name": "뒤쪽 템플릿만 잘못된 파일",
+   "criteria": [],
+   "input": "fixtures/invalid-second-item.json",
+   "method": "가져오기 전후 저장소와 편집 중인 문서를 전부 비교",
+   "expected": "저장 전에 거부하고 이유를 보여 준다. 기존 템플릿은 그대로다",
+   "observed": [
+    {
+     "check": "거부와 이유",
+     "ok": true,
+     "value": "가져오지 않았습니다. templates[1].ratio: 다음 중 하나여야 합니다: 1:1, 4:5, 9:16"
+    },
+    {
+     "check": "패널에도 이유가 남음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "템플릿 개수·ID·내용·이미지 동일",
+     "ok": true,
+     "value": [
+      "59144ba8",
+      "5c4e98a5"
+     ]
+    },
+    {
+     "check": "편집 중인 문서 동일",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "json/t05-b/9-rejected.png"
+   ]
+  },
+  {
+   "id": "J10",
+   "name": "위험한 객체 키",
+   "criteria": [],
+   "input": "fixtures/invalid-proto.json",
+   "method": "가져오기 전후 저장소와 편집 중인 문서를 전부 비교",
+   "expected": "저장 전에 거부하고 이유를 보여 준다. 기존 템플릿은 그대로다",
+   "observed": [
+    {
+     "check": "거부와 이유",
+     "ok": true,
+     "value": "가져오지 않았습니다. 파일.templates.0: 허용하지 않는 항목 이름입니다 (__proto__)."
+    },
+    {
+     "check": "패널에도 이유가 남음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "템플릿 개수·ID·내용·이미지 동일",
+     "ok": true,
+     "value": [
+      "59144ba8",
+      "5c4e98a5"
+     ]
+    },
+    {
+     "check": "편집 중인 문서 동일",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "json/t05-b/10-rejected.png"
+   ]
+  },
+  {
+   "id": "J11",
+   "name": "ID가 겹치는 JSON",
+   "criteria": [],
+   "input": "이미 가져온 valid.postlab.json을 다시 가져오기",
+   "method": "취소와 사본 추가를 각각 실행",
+   "expected": "기존 템플릿을 덮어쓰지 않는다",
+   "observed": [
+    {
+     "check": "충돌 안내",
+     "ok": true,
+     "value": "이미 있는 템플릿입니다\n\n파일의 템플릿 1개가 저장된 템플릿과 같은 ID를 씁니다. 기존 템플릿은 덮어쓰지 않습니다.\n\n가져오기 검사\n가져오기 취소\n사본으로 추가"
+    },
+    {
+     "check": "취소하면 그대로",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "사본은 새 ID로 추가",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "기존 템플릿 내용 그대로",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "콘솔 오류 없음",
+     "ok": true,
+     "value": []
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "json/t05-b/11-conflict.png"
+   ]
+  }
+ ]
+}

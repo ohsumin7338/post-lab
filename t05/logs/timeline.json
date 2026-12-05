@@ -55,6 +55,36 @@
    "who": "A",
    "event": "인수인계 문서 압축(3,572자, 7개 항목), 태그 t05-a-handoff",
    "ref": "t05/HANDOFF.md"
+  },
+  {
+   "at": "2026-12-06T00:14:49+09:00",
+   "who": "B",
+   "event": ".venv 환경 재현 및 verify_fixed.py 무결성 일치 확인",
+   "ref": "t05-v0"
+  },
+  {
+   "at": "2026-12-06T00:19:45+09:00",
+   "who": "B",
+   "event": "선택·일괄 보정 및 예외 처리 구현 후 T07~T09 확인 실행(회차 아님) PASS 3 / FAIL 0",
+   "ref": "t05/results/runs/b-check.json"
+  },
+  {
+   "at": "2026-12-06T00:24:33+09:00",
+   "who": "B",
+   "event": "B 범위 구현 커밋, 태그 t05-b-1",
+   "ref": "t05-b-1 d1cf0d8282fc5bf6eee1c31dd17472e2ef8eef4f"
+  },
+  {
+   "at": "2026-12-06T00:29:41+09:00",
+   "who": "B",
+   "event": "공식 회차 b-01 PASS 10 / FAIL 0, 오류 회차 0",
+   "ref": "t05/results/runs/b-01.json"
+  },
+  {
+   "at": "2026-12-06T00:34:17+09:00",
+   "who": "B",
+   "event": "기존 회귀 검사 60건: 59 PASS, 알려진 FAIL 1(edge 5), 새 FAIL 없음",
+   "ref": "tests/evidence/*/t05-b/"
   }
  ]
 }

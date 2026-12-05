@@ -1,0 +1,277 @@
+{
+ "format": "post-lab-t05/fixed-test-run",
+ "label": "b-check",
+ "startedAt": "2026-12-06T00:18:58+09:00",
+ "finishedAt": "2026-12-06T00:19:44+09:00",
+ "git": {
+  "commit": "f0510cce836b9b91508a8261a14858db96ec63bc",
+  "branch": "t05",
+  "dirty": true,
+  "dirtyFiles": [
+   "css/editor.css",
+   "index.html",
+   "js/safezone.js"
+  ]
+ },
+ "environment": "Microsoft Edge 158.0.4370.61 (headless), Windows 10, Python 3.9.2",
+ "integrity": {
+  "ok": true,
+  "checked": 9,
+  "v0": {
+   "tag": "t05-v0",
+   "commit": "fa9274193b9c5a01c9d49a87fb5ecbf81668ff14",
+   "state": "일치"
+  },
+  "mismatch": []
+ },
+ "complete": false,
+ "officialRound": false,
+ "counts": {
+  "PASS": 3,
+  "FAIL": 0,
+  "NOT_RUN": 7
+ },
+ "hasFail": false,
+ "results": [
+  {
+   "id": "T01",
+   "title": "안전영역 가이드 전환",
+   "status": "NOT_RUN",
+   "reason": "--only로 제외",
+   "checks": [],
+   "evidence": []
+  },
+  {
+   "id": "T02",
+   "title": "1:1 안전영역",
+   "status": "NOT_RUN",
+   "reason": "--only로 제외",
+   "checks": [],
+   "evidence": []
+  },
+  {
+   "id": "T03",
+   "title": "4:5 안전영역",
+   "status": "NOT_RUN",
+   "reason": "--only로 제외",
+   "checks": [],
+   "evidence": []
+  },
+  {
+   "id": "T04",
+   "title": "9:16 안전영역",
+   "status": "NOT_RUN",
+   "reason": "--only로 제외",
+   "checks": [],
+   "evidence": []
+  },
+  {
+   "id": "T05",
+   "title": "경계값 정상 판정",
+   "status": "NOT_RUN",
+   "reason": "--only로 제외",
+   "checks": [],
+   "evidence": []
+  },
+  {
+   "id": "T06",
+   "title": "안전영역 이탈 감지",
+   "status": "NOT_RUN",
+   "reason": "--only로 제외",
+   "checks": [],
+   "evidence": []
+  },
+  {
+   "id": "T07",
+   "title": "선택 문구 자동 위치 보정",
+   "status": "PASS",
+   "reason": null,
+   "phase": "기능",
+   "seconds": 19.1,
+   "checks": [
+    {
+     "check": "[준비] R 렌더링 경계 left = 44",
+     "ok": true,
+     "value": 44.0
+    },
+    {
+     "check": "[준비] R 렌더링 경계 top = 278",
+     "ok": true,
+     "value": 278
+    },
+    {
+     "check": "보정 후 left = 54",
+     "ok": true,
+     "value": 54.0
+    },
+    {
+     "check": "보정 후 top = 288",
+     "ok": true,
+     "value": 288.0
+    },
+    {
+     "check": "경고 해제",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "data-risky = 0",
+     "ok": true,
+     "value": 0
+    },
+    {
+     "check": "x, y 외 속성 유지",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "레이어 순서 유지",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "evidence": [
+    "t05/results/evidence/b-check/T07-fixed.png"
+   ]
+  },
+  {
+   "id": "T08",
+   "title": "위험 문구 일괄 보정",
+   "status": "PASS",
+   "reason": null,
+   "phase": "기능",
+   "seconds": 8.9,
+   "checks": [
+    {
+     "check": "[준비] R1 렌더링 경계 left = 20",
+     "ok": true,
+     "value": 20
+    },
+    {
+     "check": "[준비] R1 렌더링 경계 top = 200",
+     "ok": true,
+     "value": 200
+    },
+    {
+     "check": "[준비] R2 렌더링 경계 right = 1060",
+     "ok": true,
+     "value": 1060
+    },
+    {
+     "check": "[준비] R2 렌더링 경계 bottom = 1660",
+     "ok": true,
+     "value": 1660
+    },
+    {
+     "check": "보정 전 data-risky = 2",
+     "ok": true,
+     "value": 2
+    },
+    {
+     "check": "R1 보정 후 left = 54",
+     "ok": true,
+     "value": 54
+    },
+    {
+     "check": "R1 보정 후 top = 288",
+     "ok": true,
+     "value": 288
+    },
+    {
+     "check": "R2 보정 후 right = 1026",
+     "ok": true,
+     "value": 1026
+    },
+    {
+     "check": "R2 보정 후 bottom = 1632",
+     "ok": true,
+     "value": 1632.0
+    },
+    {
+     "check": "N 모든 속성 유지(x, y 포함)",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "R1 x, y 외 속성 유지",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "R2 x, y 외 속성 유지",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "레이어 순서 유지",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "보정 후 data-risky = 0",
+     "ok": true,
+     "value": 0
+    }
+   ],
+   "evidence": [
+    "t05/results/evidence/b-check/T08-fixed-all.png"
+   ]
+  },
+  {
+   "id": "T09",
+   "title": "보정 불가능한 문구",
+   "status": "PASS",
+   "reason": null,
+   "phase": "기능",
+   "seconds": 4.9,
+   "checks": [
+    {
+     "check": "[준비] W 렌더링 경계 left = 20",
+     "ok": true,
+     "value": 20
+    },
+    {
+     "check": "[준비] W 렌더링 경계 top = 800",
+     "ok": true,
+     "value": 800
+    },
+    {
+     "check": "[준비] W 줄 수 = 1",
+     "ok": true,
+     "value": 1
+    },
+    {
+     "check": "[준비] W 렌더링 폭 > 972",
+     "ok": true,
+     "value": 1004.02
+    },
+    {
+     "check": "'위치 이동만으로' 안내가 보임",
+     "ok": true,
+     "value": "선택한 문구가 안전영역 좌측 밖으로 나갔습니다. 크기가 안전영역(972×1344px)보다 커서 위치 이동만으로 들어갈 수 없습니다. 글자 크기나 영역 너비를 줄여 주세요.\n\n선택 문구 자동 보정 문구가 안전영역(972×1344px)보다 커서 위치 이동만으로 들어갈 수 없습니다. 글자 크기나 영역 너비를 줄여 주세요."
+    },
+    {
+     "check": "문구의 모든 속성 유지",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "data-risky = 1 (여전히 위험)",
+     "ok": true,
+     "value": 1
+    }
+   ],
+   "evidence": [
+    "t05/results/evidence/b-check/T09-too-large.png"
+   ]
+  },
+  {
+   "id": "T10",
+   "title": "다운로드 이미지 일치",
+   "status": "NOT_RUN",
+   "reason": "--only로 제외",
+   "checks": [],
+   "evidence": []
+  }
+ ]
+}
