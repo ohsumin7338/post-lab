@@ -1,0 +1,540 @@
+{
+ "format": "post-lab-t05/fixed-test-run",
+ "label": "a-dev1",
+ "startedAt": "2026-12-05T23:17:03+09:00",
+ "finishedAt": "2026-12-05T23:17:59+09:00",
+ "git": {
+  "commit": "fa9274193b9c5a01c9d49a87fb5ecbf81668ff14",
+  "branch": "t05",
+  "dirty": true,
+  "dirtyFiles": [
+   "css/editor.css",
+   "index.html",
+   "js/config.js",
+   "js/main.js",
+   "js/safezone.js"
+  ]
+ },
+ "environment": "Microsoft Edge 158.0.4370.61 (headless), Windows 10, Python 3.9.2",
+ "integrity": {
+  "ok": true,
+  "checked": 9,
+  "v0": {
+   "tag": "t05-v0",
+   "commit": "fa9274193b9c5a01c9d49a87fb5ecbf81668ff14",
+   "state": "일치"
+  },
+  "mismatch": []
+ },
+ "complete": true,
+ "officialRound": false,
+ "counts": {
+  "PASS": 7,
+  "FAIL": 3,
+  "NOT_RUN": 0
+ },
+ "hasFail": true,
+ "results": [
+  {
+   "id": "T01",
+   "title": "안전영역 가이드 전환",
+   "status": "PASS",
+   "reason": null,
+   "phase": "기능",
+   "seconds": 11.2,
+   "checks": [
+    {
+     "check": "[준비] 처음에는 가이드가 보이지 않음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "ON: #safe-zone 보임",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "ON: aria-pressed='true'",
+     "ok": true,
+     "value": "true"
+    },
+    {
+     "check": "ON: 문서가 처음과 같음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "ON: 캔버스 픽셀이 처음과 같음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "OFF: #safe-zone 보이지 않음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "OFF: aria-pressed='false'",
+     "ok": true,
+     "value": "false"
+    },
+    {
+     "check": "OFF: 문서가 처음과 같음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "OFF: 캔버스 픽셀이 처음과 같음",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "evidence": [
+    "t05/results/evidence/a-dev1/T01-on.png",
+    "t05/results/evidence/a-dev1/T01-off.png"
+   ]
+  },
+  {
+   "id": "T02",
+   "title": "1:1 안전영역",
+   "status": "PASS",
+   "reason": null,
+   "phase": "기능",
+   "seconds": 1.5,
+   "checks": [
+    {
+     "check": "data-left = 54",
+     "ok": true,
+     "value": "54"
+    },
+    {
+     "check": "data-top = 54",
+     "ok": true,
+     "value": "54"
+    },
+    {
+     "check": "data-right = 1026",
+     "ok": true,
+     "value": "1026"
+    },
+    {
+     "check": "data-bottom = 1026",
+     "ok": true,
+     "value": "1026"
+    },
+    {
+     "check": "화면 위치 left 일치(1.5 CSS px 이내)",
+     "ok": true,
+     "value": {
+      "화면": 463.75,
+      "기대": 463.75
+     }
+    },
+    {
+     "check": "화면 위치 top 일치(1.5 CSS px 이내)",
+     "ok": true,
+     "value": {
+      "화면": 161,
+      "기대": 161.0
+     }
+    },
+    {
+     "check": "화면 위치 right 일치(1.5 CSS px 이내)",
+     "ok": true,
+     "value": {
+      "화면": 954.25,
+      "기대": 954.25
+     }
+    },
+    {
+     "check": "화면 위치 bottom 일치(1.5 CSS px 이내)",
+     "ok": true,
+     "value": {
+      "화면": 651.5,
+      "기대": 651.5
+     }
+    }
+   ],
+   "evidence": [
+    "t05/results/evidence/a-dev1/T02-zone.png"
+   ]
+  },
+  {
+   "id": "T03",
+   "title": "4:5 안전영역",
+   "status": "PASS",
+   "reason": null,
+   "phase": "기능",
+   "seconds": 1.6,
+   "checks": [
+    {
+     "check": "data-left = 54",
+     "ok": true,
+     "value": "54"
+    },
+    {
+     "check": "data-top = 68",
+     "ok": true,
+     "value": "68"
+    },
+    {
+     "check": "data-right = 1026",
+     "ok": true,
+     "value": "1026"
+    },
+    {
+     "check": "data-bottom = 1282",
+     "ok": true,
+     "value": "1282"
+    },
+    {
+     "check": "화면 위치 left 일치(1.5 CSS px 이내)",
+     "ok": true,
+     "value": {
+      "화면": 512.8,
+      "기대": 512.8
+     }
+    },
+    {
+     "check": "화면 위치 top 일치(1.5 CSS px 이내)",
+     "ok": true,
+     "value": {
+      "화면": 161.19,
+      "기대": 161.2
+     }
+    },
+    {
+     "check": "화면 위치 right 일치(1.5 CSS px 이내)",
+     "ok": true,
+     "value": {
+      "화면": 905.19,
+      "기대": 905.2
+     }
+    },
+    {
+     "check": "화면 위치 bottom 일치(1.5 CSS px 이내)",
+     "ok": true,
+     "value": {
+      "화면": 651.28,
+      "기대": 651.3
+     }
+    }
+   ],
+   "evidence": [
+    "t05/results/evidence/a-dev1/T03-zone.png"
+   ]
+  },
+  {
+   "id": "T04",
+   "title": "9:16 안전영역",
+   "status": "PASS",
+   "reason": null,
+   "phase": "기능",
+   "seconds": 1.4,
+   "checks": [
+    {
+     "check": "data-left = 54",
+     "ok": true,
+     "value": "54"
+    },
+    {
+     "check": "data-top = 288",
+     "ok": true,
+     "value": "288"
+    },
+    {
+     "check": "data-right = 1026",
+     "ok": true,
+     "value": "1026"
+    },
+    {
+     "check": "data-bottom = 1632",
+     "ok": true,
+     "value": "1632"
+    },
+    {
+     "check": "화면 위치 left 일치(1.5 CSS px 이내)",
+     "ok": true,
+     "value": {
+      "화면": 571.05,
+      "기대": 571.05
+     }
+    },
+    {
+     "check": "화면 위치 top 일치(1.5 CSS px 이내)",
+     "ok": true,
+     "value": {
+      "화면": 215.5,
+      "기대": 215.5
+     }
+    },
+    {
+     "check": "화면 위치 right 일치(1.5 CSS px 이내)",
+     "ok": true,
+     "value": {
+      "화면": 846.95,
+      "기대": 846.95
+     }
+    },
+    {
+     "check": "화면 위치 bottom 일치(1.5 CSS px 이내)",
+     "ok": true,
+     "value": {
+      "화면": 597.0,
+      "기대": 597.0
+     }
+    }
+   ],
+   "evidence": [
+    "t05/results/evidence/a-dev1/T04-zone.png"
+   ]
+  },
+  {
+   "id": "T05",
+   "title": "경계값 정상 판정",
+   "status": "PASS",
+   "reason": null,
+   "phase": "기능",
+   "seconds": 3.4,
+   "checks": [
+    {
+     "check": "[준비] A 렌더링 경계 left = 54",
+     "ok": true,
+     "value": 54
+    },
+    {
+     "check": "[준비] A 렌더링 경계 top = 288",
+     "ok": true,
+     "value": 288
+    },
+    {
+     "check": "[준비] B 렌더링 경계 right = 1026",
+     "ok": true,
+     "value": 1026
+    },
+    {
+     "check": "[준비] B 렌더링 경계 bottom = 1632",
+     "ok": true,
+     "value": 1632
+    },
+    {
+     "check": "data-risky = 0",
+     "ok": true,
+     "value": 0
+    },
+    {
+     "check": "A 선택 시 경고 없음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "B 선택 시 경고 없음",
+     "ok": true,
+     "value": null
+    }
+   ],
+   "evidence": [
+    "t05/results/evidence/a-dev1/T05-boundary.png"
+   ]
+  },
+  {
+   "id": "T06",
+   "title": "안전영역 이탈 감지",
+   "status": "PASS",
+   "reason": null,
+   "phase": "기능",
+   "seconds": 2.3,
+   "checks": [
+    {
+     "check": "[준비] R 렌더링 경계 left = 44",
+     "ok": true,
+     "value": 44.0
+    },
+    {
+     "check": "[준비] R 렌더링 경계 top = 278",
+     "ok": true,
+     "value": 278
+    },
+    {
+     "check": "경고에 '좌측' 포함",
+     "ok": true,
+     "value": "선택한 문구가 안전영역 상단·좌측 밖으로 나갔습니다. SNS 화면에서 가려질 수 있습니다."
+    },
+    {
+     "check": "경고에 '상단' 포함",
+     "ok": true,
+     "value": "선택한 문구가 안전영역 상단·좌측 밖으로 나갔습니다. SNS 화면에서 가려질 수 있습니다."
+    },
+    {
+     "check": "경고에 '우측'·'하단' 없음",
+     "ok": true,
+     "value": "선택한 문구가 안전영역 상단·좌측 밖으로 나갔습니다. SNS 화면에서 가려질 수 있습니다."
+    },
+    {
+     "check": "data-risky = 1",
+     "ok": true,
+     "value": 1
+    }
+   ],
+   "evidence": [
+    "t05/results/evidence/a-dev1/T06-warn.png"
+   ]
+  },
+  {
+   "id": "T07",
+   "title": "선택 문구 자동 위치 보정",
+   "status": "FAIL",
+   "reason": "[기능] 선택 문구 자동 보정 버튼(#safe-fix)가 화면에 없음",
+   "phase": "기능",
+   "seconds": 5.4,
+   "checks": [
+    {
+     "check": "[준비] R 렌더링 경계 left = 44",
+     "ok": true,
+     "value": 44.0
+    },
+    {
+     "check": "[준비] R 렌더링 경계 top = 278",
+     "ok": true,
+     "value": 278
+    }
+   ],
+   "evidence": [
+    "t05/results/evidence/a-dev1/T07-fail.png"
+   ]
+  },
+  {
+   "id": "T08",
+   "title": "위험 문구 일괄 보정",
+   "status": "FAIL",
+   "reason": "[기능] 위험 문구 일괄 보정 버튼(#safe-fix-all)가 화면에 없음",
+   "phase": "기능",
+   "seconds": 6.7,
+   "checks": [
+    {
+     "check": "[준비] R1 렌더링 경계 left = 20",
+     "ok": true,
+     "value": 20
+    },
+    {
+     "check": "[준비] R1 렌더링 경계 top = 200",
+     "ok": true,
+     "value": 200
+    },
+    {
+     "check": "[준비] R2 렌더링 경계 right = 1060",
+     "ok": true,
+     "value": 1060
+    },
+    {
+     "check": "[준비] R2 렌더링 경계 bottom = 1660",
+     "ok": true,
+     "value": 1660
+    },
+    {
+     "check": "보정 전 data-risky = 2",
+     "ok": true,
+     "value": 2
+    }
+   ],
+   "evidence": [
+    "t05/results/evidence/a-dev1/T08-fail.png"
+   ]
+  },
+  {
+   "id": "T09",
+   "title": "보정 불가능한 문구",
+   "status": "FAIL",
+   "reason": "[기능] 선택 문구 자동 보정 버튼(#safe-fix)가 화면에 없음",
+   "phase": "기능",
+   "seconds": 5.2,
+   "checks": [
+    {
+     "check": "[준비] W 렌더링 경계 left = 20",
+     "ok": true,
+     "value": 20
+    },
+    {
+     "check": "[준비] W 렌더링 경계 top = 800",
+     "ok": true,
+     "value": 800
+    },
+    {
+     "check": "[준비] W 줄 수 = 1",
+     "ok": true,
+     "value": 1
+    },
+    {
+     "check": "[준비] W 렌더링 폭 > 972",
+     "ok": true,
+     "value": 1004.02
+    }
+   ],
+   "evidence": [
+    "t05/results/evidence/a-dev1/T09-fail.png"
+   ]
+  },
+  {
+   "id": "T10",
+   "title": "다운로드 이미지 일치",
+   "status": "PASS",
+   "reason": null,
+   "phase": "기능",
+   "seconds": 10.5,
+   "checks": [
+    {
+     "check": "OFF로 전환됨",
+     "ok": true,
+     "value": "false"
+    },
+    {
+     "check": "ON 파일 1080×1920 PNG",
+     "ok": true,
+     "value": [
+      "PNG",
+      [
+       1080,
+       1920
+      ]
+     ]
+    },
+    {
+     "check": "OFF 파일 1080×1920 PNG",
+     "ok": true,
+     "value": [
+      "PNG",
+      [
+       1080,
+       1920
+      ]
+     ]
+    },
+    {
+     "check": "ON·OFF 다운로드 RGBA 픽셀 전부 같음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "다운로드 = OFF 상태 캔버스 픽셀",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "다운로드 전후 문서 같음",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "안전영역 경계선 주변(문구 제외)이 배경 이미지와 같음 = 가이드가 출력에 없음",
+     "ok": true,
+     "value": "다른 픽셀 0 / 48825"
+    }
+   ],
+   "evidence": [
+    "t05/results/evidence/a-dev1/T10-on-before-download.png",
+    "t05/results/evidence/a-dev1/T10-download-on.png",
+    "t05/results/evidence/a-dev1/T10-download-off.png"
+   ]
+  }
+ ]
+}

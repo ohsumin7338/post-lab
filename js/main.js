@@ -9,6 +9,7 @@ import { addLayer, duplicateSelected, nudge, removeSelected, syncProps } from '.
 import { validateDoc } from './schema.js';
 import { cancelDrag, drawOverlay, drawPreview, isDragging, layoutStage, setZoom, stepZoom } from './stage.js';
 import { change, changeLayer, forgetTemplate, isDirty, markSaved, openDocument, redo, rename, select, selected, sigOf, state, subscribe, undo } from './state.js';
+import { syncSafeZone } from './safezone.js';
 import { store } from './storage.js';
 import { blankDoc, buildDesign } from './templates.js';
 import { ensureFonts, fontsReady } from './text.js';
@@ -37,6 +38,7 @@ function paint() {
   syncProps(actions, force);
   syncLeft(force);
   syncTop();
+  syncSafeZone();
   force = false;
 }
 function refresh(why) {

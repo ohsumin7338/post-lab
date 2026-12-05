@@ -102,6 +102,7 @@
     <div class="quick">
       <button type="button" class="btn" id="quick-image"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg>이미지 불러오기</button>
       <button type="button" class="btn" id="quick-text"><svg class="icon" aria-hidden="true"><use href="#i-text"/></svg>문구 추가</button>
+      <button type="button" class="btn" id="safe-zone-toggle" aria-pressed="false" title="SNS 화면에서 가려지기 쉬운 가장자리를 표시합니다">안전영역</button>
     </div>
     <div class="seg ratios" id="ratios" role="group" aria-label="화면비"></div>
     <div class="zoom" role="group" aria-label="화면 확대">
@@ -115,11 +116,16 @@
     <div id="board">
       <canvas id="canvas" width="1080" height="1080" tabindex="0" aria-label="편집 캔버스. 방향키로 선택한 요소를 옮길 수 있습니다."></canvas>
       <div id="overlay">
+        <div id="safe-zone" aria-hidden="true" hidden></div>
         <div class="guide guide-x" hidden></div>
         <div class="guide guide-y" hidden></div>
         <div id="selection" hidden></div>
       </div>
     </div>
+  </div>
+  <div id="safe-bar" hidden>
+    <span id="safe-zone-status" role="status" data-risky="0"></span>
+    <div id="safe-zone-warn" class="warn" role="status" hidden><p></p></div>
   </div>
   <div id="stage-status"><span id="size-label"></span><span>이미지와 문구는 이 브라우저 안에서만 처리됩니다</span></div>
 </main>

@@ -17,7 +17,7 @@ body {
 .top-actions { display: flex; align-items: center; gap: 8px; }
 
 /* 작업 영역 */
-#workspace { grid-area: work; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; }
+#workspace { grid-area: work; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; min-width: 0; }
 #stage-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; }
 .quick, .zoom { display: flex; align-items: center; gap: 6px; }
 #stage-bar .seg { background: #e4e4ec; }
@@ -45,6 +45,14 @@ body {
 .h-n, .h-s { width: 20px; margin-left: -10px; border-radius: 6px; }
 .guide { position: absolute; z-index: 1; background: #ff3d7f; pointer-events: none; }
 .guide-x { top: 0; bottom: 0; width: 1px; } .guide-y { left: 0; right: 0; height: 1px; }
+
+/* 안전영역(과제 5): 편집용 DOM 표시. 출력 Canvas에는 그리지 않는다. */
+#safe-zone { position: absolute; box-sizing: border-box; border: 1px dashed #0a8f7a; outline: 1px dashed rgb(255 255 255 / 0.8); outline-offset: -2px; pointer-events: none; }
+#safe-zone-toggle[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; }
+#safe-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 0 16px 8px; font-size: 13px; }
+#safe-zone-status { color: var(--ok); }
+#safe-zone-status.bad { color: #8a5a00; font-weight: 700; }
+#safe-zone-warn { padding: 6px 10px; }
 
 #drop-veil { position: fixed; inset: 12px; z-index: 40; display: grid; place-items: center; border: 3px dashed var(--primary); border-radius: 16px; background: rgb(238 233 255 / 0.94); pointer-events: none; }
 #drop-veil p { font-size: 24px; font-weight: 700; text-align: center; }
