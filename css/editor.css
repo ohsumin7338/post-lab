@@ -52,7 +52,7 @@ body {
 #safe-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding: 0 16px 8px; font-size: 13px; }
 #safe-zone-status { color: var(--ok); }
 #safe-zone-status.bad { color: #8a5a00; font-weight: 700; }
-#safe-zone-warn { padding: 6px 10px; }
+#safe-zone-warn { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 6px 10px; }
 
 #drop-veil { position: fixed; inset: 12px; z-index: 40; display: grid; place-items: center; border: 3px dashed var(--primary); border-radius: 16px; background: rgb(238 233 255 / 0.94); pointer-events: none; }
 #drop-veil p { font-size: 24px; font-weight: 700; text-align: center; }
