@@ -37,6 +37,24 @@
    "who": "A",
    "event": "인수인계 문서 작성, 태그 t05-a-final, 계획적 종료",
    "ref": "t05/HANDOFF.md"
+  },
+  {
+   "at": "2026-12-05T23:38:37+09:00",
+   "who": "A",
+   "event": "요청 3: 압축 전 인수인계 문서 보존",
+   "ref": "t05/handoff-history/HANDOFF.t05-a-final.md"
+  },
+  {
+   "at": "2026-12-05T23:40:16+09:00",
+   "who": "A",
+   "event": "새 임시 복제본(t05-a-final)에서 설치·무결성 확인 후 공식 회차 a-02: PASS 7 / FAIL 3, 오류 회차 2",
+   "ref": "t05/results/runs/a-02.json"
+  },
+  {
+   "at": null,
+   "who": "A",
+   "event": "인수인계 문서 압축(3,572자, 7개 항목), 태그 t05-a-handoff",
+   "ref": "t05/HANDOFF.md"
   }
  ]
 }

@@ -21,12 +21,31 @@
     "T09"
    ],
    "hasFail": true
+  },
+  {
+   "round": 2,
+   "file": "t05/results/runs/a-02.json",
+   "startedAt": "2026-12-05T23:39:35+09:00",
+   "commit": "a60b07f608fec0c7f700c4533882ce452197163b",
+   "dirty": false,
+   "integrityOk": true,
+   "v0Commit": "fa9274193b9c5a01c9d49a87fb5ecbf81668ff14",
+   "official": true,
+   "pass": 7,
+   "fail": 3,
+   "notRun": 0,
+   "failedIds": [
+    "T07",
+    "T08",
+    "T09"
+   ],
+   "hasFail": true
   }
  ],
  "summary": {
-  "officialRounds": 1,
-  "errorRounds": 1,
-  "lastOfficial": 1,
+  "officialRounds": 2,
+  "errorRounds": 2,
+  "lastOfficial": 2,
   "allPassInLastOfficial": false
  },
  "regression": [],
