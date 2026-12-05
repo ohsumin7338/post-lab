@@ -1,0 +1,22 @@
+{
+ "format": "post-lab-t05/usage",
+ "ai": "A",
+ "scope": "안전영역 좌표, 가이드 ON/OFF, 경계 검사, 경고, 실시간 검사, 다운로드 제외, 고정 검사, 중간 버전, 인수인계 문서",
+ "limits": {
+  "maxMinutes": 45,
+  "maxUserRequests": 8
+ },
+ "service": null,
+ "model": null,
+ "plan": null,
+ "freeTierConfirmed": null,
+ "startedAt": null,
+ "endedAt": null,
+ "minutes": null,
+ "requests": [],
+ "requestCount": null,
+ "stoppedBy": null,
+ "overLimit": null,
+ "notes": [],
+ "howToRecord": "실제로 관측한 값만 쓴다. 시각은 ISO 8601(+09:00). requests에는 사용자 메시지 1개마다 {n, sentAt, summary}를 넣는다. 도구 호출은 세지 않는다. stoppedBy: 'planned'|'time'|'requests'|'other'."
+}

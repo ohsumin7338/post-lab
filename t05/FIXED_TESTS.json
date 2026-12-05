@@ -1,0 +1,226 @@
+{
+  "format": "post-lab-t05/fixed-tests",
+  "version": 1,
+  "feature": "SNS SAFE ZONE — 콘텐츠 안전영역 검사 및 자동 위치 보정",
+  "note": "정식 실험(V0) 이후 이 파일, 실행 코드, fixture의 입력값·조건·기대값을 바꾸지 않는다. 해시는 t05/FIXED_TESTS.sha256.",
+  "testCount": 10,
+  "safeZones": {
+    "1:1": { "output": [1080, 1080], "left": 54, "top": 54, "right": 1026, "bottom": 1026 },
+    "4:5": { "output": [1080, 1350], "left": 54, "top": 68, "right": 1026, "bottom": 1282 },
+    "9:16": { "output": [1080, 1920], "left": 54, "top": 288, "right": 1026, "bottom": 1632 }
+  },
+  "safeZoneRule": "좌우 여백 = 출력 너비의 5%, 상하 여백 = 1:1·4:5는 출력 높이의 5%, 9:16은 15%. 각 여백을 반올림한다. 이 프로젝트의 자체 편집 기준이며 특정 SNS 서비스의 공식 규격이 아니다.",
+  "renderedExtent": {
+    "definition": "문구 레이어가 실제로 그려지는 줄 배치 경계(출력 px). 가로: 각 줄을 정렬에 맞춰 그리는 시작점~끝점(줄 폭 = layoutText의 line.width) 중 가장 왼쪽·오른쪽. 세로: 문구 상자 위쪽(boundsOf().y) ~ 위쪽 + layoutText().height. renderer.js drawText와 같은 계산이며, 문구 상자(영역 너비)의 빈 공간은 포함하지 않는다.",
+    "excluded": "글자 모양의 미세한 잉크 돌출(글리프 여백)은 포함하지 않는다.",
+    "toleranceFloat": 0.5,
+    "boundaryRule": "경계에 정확히 닿으면 정상. 이탈 판정: left < 안전영역.left − 0.5, top < 안전영역.top − 0.5, right > 안전영역.right + 0.5, bottom > 안전영역.bottom + 0.5",
+    "directions": { "top": "상단", "bottom": "하단", "left": "좌측", "right": "우측" }
+  },
+  "uiContract": {
+    "description": "고정 검사가 조작·관찰하는 화면 요소. 구현은 이 접점을 그대로 제공해야 한다.",
+    "toggle": "#safe-zone-toggle — 버튼. 항상 보인다. 처음 열었을 때 OFF. aria-pressed가 'true'(ON)/'false'(OFF). 누를 때마다 전환.",
+    "guide": "#safe-zone — 편집용 안전영역 가이드. ON일 때만 보이고 OFF이면 보이지 않는다(hidden 또는 제거). 출력 px 정수 속성 data-left, data-top, data-right, data-bottom을 가진다. 화면 위치는 #canvas 표시 영역에 비례해야 한다(허용 오차 1.5 CSS px). 기존 .guide 클래스(정렬 안내선)는 쓰지 않는다.",
+    "status": "#safe-zone-status — ON일 때 보인다. data-risky 속성 = 안전영역을 벗어난 문구 레이어 수(보이는 레이어이고 내용이 공백뿐이 아닌 문구만 센다).",
+    "fixAll": "#safe-fix-all — 버튼. ON일 때 보인다. 위험 문구 전체 일괄 보정.",
+    "warn": "#safe-zone-warn — ON이고 선택한 문구가 위험할 때만 보인다. 텍스트에 벗어난 방향 단어(상단·하단·좌측·우측)를 모두 포함하고, 벗어나지 않은 방향 단어는 포함하지 않는다.",
+    "fixOne": "#safe-fix — #safe-zone-warn 안의 버튼. 선택한 문구 자동 위치 보정.",
+    "tooLargeMessage": "위치 이동만으로 들어갈 수 없을 때, #safe-zone-warn 또는 #toasts 안에 '위치 이동만으로'라는 문구가 들어간 안내가 보인다.",
+    "toggleModes": "각 검사의 toggle: before-layers = 문구를 넣기 전에 ON(입력하는 동안 실시간 검사), after-layers = 문구를 모두 넣고 준비 확인을 마친 뒤 ON, in-steps = 실행 절차 안에서 전환.",
+    "existingUsed": "준비 단계에서 과제 3의 기존 화면을 쓴다: html[data-ready], #rail [data-panel], #start-blank, [data-ratio], #quick-image, #quick-text, #prop-text, 속성 패널(#props)의 '글꼴'·'굵기'·'크기'·'줄 간격'·'자간'·'색상'·'영역 너비'·'X'·'Y' 입력칸과 '왼쪽/가운데/오른쪽 정렬' 버튼, #layer-list li[data-id] .layer-name, #download, #toasts, dialog[open] .btn.primary. 상태 읽기: /js/state.js의 state, /js/layers.js의 boundsOf, /js/text.js의 layoutText·ensureFonts, /js/config.js의 RATIOS. 이 이름과 의미를 바꾸지 않는다."
+  },
+  "environment": {
+    "browser": "Microsoft Edge (Playwright channel msedge, headless). 없으면 --browser chromium으로 Playwright Chromium",
+    "viewport": [1366, 768],
+    "deviceScaleFactor": 1,
+    "locale": "ko-KR",
+    "profile": "검사마다 새 브라우저 컨텍스트(빈 IndexedDB·localStorage). 사용자의 실제 브라우저 프로필과 저장된 템플릿을 쓰지 않는다.",
+    "server": "검사 코드가 프로젝트 루트를 127.0.0.1의 임의 포트로 직접 서비스한다(tools/serve.py를 쓰지 않는다).",
+    "fonts": "저장소에 포함된 글꼴만 쓴다: 글꼴 'sans' = PostLab Sans(Noto Sans KR 부분 글꼴, assets/fonts). 검사 문구는 한글 음절·숫자·라틴 문자만 써서 모두 포함 글꼴로 그려진다.",
+    "fixtures": { "bg-9x16.png": "t05/fixtures/bg-9x16.png — 1080×1920 RGB PNG, 메타데이터 없음, 코드로 만든 그라데이션(t05/tests/make_fixture.py)" }
+  },
+  "textDefaults": {
+    "font": "sans", "weight": 700, "fontSize": 50, "lineHeight": 1.2, "letterSpacingPercent": 0, "color": "#201D32",
+    "note": "x, y는 문구 상자의 왼쪽 위(속성 패널 X, Y 값, 출력 px). 왼쪽 정렬이면 렌더링 경계 left = x, 오른쪽 정렬이면 right = x + boxWidth. 한 줄 높이 = 50 × 1.2 = 60px."
+  },
+  "tests": [
+    {
+      "id": "T01",
+      "toggle": "in-steps",
+      "title": "안전영역 가이드 전환",
+      "purpose": "가이드 ON/OFF가 화면 표시만 바꾸고 편집 내용은 바꾸지 않는지 확인",
+      "ratio": "9:16",
+      "fixture": "bg-9x16.png",
+      "layers": [
+        { "key": "N", "text": "가이드 전환 확인 문구", "align": "left", "boxWidth": 500, "x": 300, "y": 900 }
+      ],
+      "preconditions": ["빈 캔버스로 시작 → 9:16", "배경 이미지 bg-9x16.png 불러오기", "문구 N 추가", "가이드는 처음 OFF (#safe-zone 보이지 않음)"],
+      "steps": ["문서(state.doc)와 캔버스 픽셀을 기록", "#safe-zone-toggle 누르기(ON)", "#safe-zone-toggle 누르기(OFF)"],
+      "expected": [
+        "ON: #safe-zone 보임, 토글 aria-pressed='true'",
+        "OFF: #safe-zone 보이지 않음, 토글 aria-pressed='false'",
+        "ON·OFF 각각에서 문서(이미지·문구·레이어 속성·순서)가 처음과 같다",
+        "ON·OFF 각각에서 #canvas 픽셀이 처음과 같다"
+      ]
+    },
+    {
+      "id": "T02",
+      "toggle": "before-layers",
+      "title": "1:1 안전영역",
+      "purpose": "1:1 출력의 안전영역 좌표",
+      "ratio": "1:1",
+      "fixture": null,
+      "layers": [],
+      "preconditions": ["빈 캔버스로 시작 → 1:1"],
+      "steps": ["#safe-zone-toggle 누르기(ON)"],
+      "expected": ["#safe-zone의 data-left/top/right/bottom = 54/54/1026/1026", "화면의 #safe-zone 위치가 #canvas 표시 영역의 (54,54)~(1026,1026)에 해당(오차 1.5 CSS px 이내)"],
+      "expectedZone": { "left": 54, "top": 54, "right": 1026, "bottom": 1026 }
+    },
+    {
+      "id": "T03",
+      "toggle": "before-layers",
+      "title": "4:5 안전영역",
+      "purpose": "4:5 출력의 안전영역 좌표",
+      "ratio": "4:5",
+      "fixture": null,
+      "layers": [],
+      "preconditions": ["빈 캔버스로 시작 → 4:5"],
+      "steps": ["#safe-zone-toggle 누르기(ON)"],
+      "expected": ["#safe-zone의 data-left/top/right/bottom = 54/68/1026/1282", "화면 위치가 #canvas 표시 영역의 (54,68)~(1026,1282)에 해당(오차 1.5 CSS px 이내)"],
+      "expectedZone": { "left": 54, "top": 68, "right": 1026, "bottom": 1282 }
+    },
+    {
+      "id": "T04",
+      "toggle": "before-layers",
+      "title": "9:16 안전영역",
+      "purpose": "9:16 출력의 안전영역 좌표",
+      "ratio": "9:16",
+      "fixture": null,
+      "layers": [],
+      "preconditions": ["빈 캔버스로 시작 → 9:16"],
+      "steps": ["#safe-zone-toggle 누르기(ON)"],
+      "expected": ["#safe-zone의 data-left/top/right/bottom = 54/288/1026/1632", "화면 위치가 #canvas 표시 영역의 (54,288)~(1026,1632)에 해당(오차 1.5 CSS px 이내)"],
+      "expectedZone": { "left": 54, "top": 288, "right": 1026, "bottom": 1632 }
+    },
+    {
+      "id": "T05",
+      "toggle": "after-layers",
+      "title": "경계값 정상 판정",
+      "purpose": "렌더링 경계가 안전영역 경계에 정확히 닿는 문구는 위험이 아님",
+      "ratio": "9:16",
+      "fixture": null,
+      "layers": [
+        { "key": "A", "text": "안전영역 검사 문구 A", "align": "left", "boxWidth": 500, "x": 54, "y": 288,
+          "expectExtent": { "left": 54, "top": 288 } },
+        { "key": "B", "text": "안전영역 검사 문구 B", "align": "right", "boxWidth": 500, "x": 526, "y": 1572,
+          "expectExtent": { "right": 1026, "bottom": 1632 } }
+      ],
+      "preconditions": ["빈 캔버스로 시작 → 9:16", "문구 A, B 추가", "A의 렌더링 경계 left=54·top=288, B의 right=1026·bottom=1632 (±0.01, 준비 확인)", "#safe-zone-toggle ON"],
+      "steps": ["문구 A 선택", "문구 B 선택"],
+      "expected": ["#safe-zone-status data-risky = 0", "A·B 각각 선택했을 때 #safe-zone-warn 보이지 않음"]
+    },
+    {
+      "id": "T06",
+      "toggle": "before-layers",
+      "title": "안전영역 이탈 감지",
+      "purpose": "좌측·상단 이탈을 실시간으로 감지하고 경고",
+      "ratio": "9:16",
+      "fixture": null,
+      "layers": [
+        { "key": "R", "text": "안전영역 이탈 문구", "align": "left", "boxWidth": 500, "x": 44, "y": 278,
+          "expectExtent": { "left": 44, "top": 278 } }
+      ],
+      "preconditions": ["빈 캔버스로 시작 → 9:16", "#safe-zone-toggle ON", "문구 R 추가(속성 패널 입력으로 X=44, Y=278까지 옮김 → 입력하는 동안 실시간 검사)", "R의 렌더링 경계 left=44·top=278 (준비 확인)"],
+      "steps": ["추가 조작 없이 관찰(R은 선택된 상태)"],
+      "expected": ["#safe-zone-warn 보임", "경고 문구에 '좌측'과 '상단'이 있고 '우측'과 '하단'은 없음", "#safe-zone-status data-risky = 1"]
+    },
+    {
+      "id": "T07",
+      "toggle": "before-layers",
+      "title": "선택 문구 자동 위치 보정",
+      "purpose": "선택 문구를 위치만 옮겨 안전영역 안으로 넣음",
+      "ratio": "9:16",
+      "fixture": null,
+      "layers": [
+        { "key": "R", "text": "안전영역 이탈 문구", "align": "left", "boxWidth": 500, "x": 44, "y": 278,
+          "expectExtent": { "left": 44, "top": 278 } }
+      ],
+      "preconditions": ["T06과 같은 준비", "#safe-zone-warn 보임"],
+      "steps": ["#safe-fix 누르기"],
+      "expected": [
+        "R의 렌더링 경계 left = 54, top = 288 (±0.5)",
+        "#safe-zone-warn 보이지 않음, data-risky = 0",
+        "x, y 외의 모든 레이어 속성(문구·글꼴·굵기·크기·색상·정렬·불투명도·줄 간격·자간·영역 너비 등)과 레이어 순서가 그대로"
+      ],
+      "expectExtentAfter": { "R": { "left": 54, "top": 288 } }
+    },
+    {
+      "id": "T08",
+      "toggle": "after-layers",
+      "title": "위험 문구 일괄 보정",
+      "purpose": "위험 문구만 최소 이동으로 보정하고 정상 문구는 그대로 둠",
+      "ratio": "9:16",
+      "fixture": null,
+      "layers": [
+        { "key": "R1", "text": "일괄 보정 위험 문구 하나", "align": "left", "boxWidth": 500, "x": 20, "y": 200,
+          "expectExtent": { "left": 20, "top": 200 } },
+        { "key": "R2", "text": "일괄 보정 위험 문구 둘", "align": "right", "boxWidth": 500, "x": 560, "y": 1600,
+          "expectExtent": { "right": 1060, "bottom": 1660 } },
+        { "key": "N", "text": "가운데 정상 문구", "align": "center", "boxWidth": 500, "x": 290, "y": 900 }
+      ],
+      "preconditions": ["빈 캔버스로 시작 → 9:16", "R1, R2, N 추가", "렌더링 경계 확인(R1 left=20·top=200, R2 right=1060·bottom=1660)", "#safe-zone-toggle ON", "data-risky = 2 (검사 항목)"],
+      "steps": ["#safe-fix-all 누르기"],
+      "expected": [
+        "R1 렌더링 경계 left = 54, top = 288 (±0.5)",
+        "R2 렌더링 경계 right = 1026, bottom = 1632 (±0.5)",
+        "N 레이어는 모든 속성(x, y 포함)이 그대로",
+        "R1, R2는 x, y 외의 속성이 그대로, 레이어 순서 그대로",
+        "data-risky = 0"
+      ],
+      "expectExtentAfter": { "R1": { "left": 54, "top": 288 }, "R2": { "right": 1026, "bottom": 1632 } }
+    },
+    {
+      "id": "T09",
+      "toggle": "after-layers",
+      "title": "보정 불가능한 문구",
+      "purpose": "안전영역보다 넓은 문구는 옮기지 않고 크기 조정 안내",
+      "ratio": "9:16",
+      "fixture": null,
+      "layers": [
+        { "key": "W", "text": "안전영역보다 넓은 문구", "fontSize": 104, "align": "left", "boxWidth": 1040, "x": 20, "y": 800,
+          "expectExtent": { "left": 20, "top": 800 }, "expectLines": 1, "expectWidestOver": 972 }
+      ],
+      "preconditions": [
+        "빈 캔버스로 시작 → 9:16", "문구 W 추가(글자 크기 104px, 영역 너비 1040px)",
+        "준비 확인: W는 1줄이고 렌더링 폭이 972px보다 넓다(사전 측정 약 1004px, 기존 자동 줄바꿈으로 줄어들지 않음). left=20으로 좌측 이탈, 캔버스 밖으로는 나가지 않음",
+        "#safe-zone-toggle ON", "#safe-zone-warn 보임"
+      ],
+      "steps": ["#safe-fix 누르기"],
+      "expected": [
+        "#safe-zone-warn 또는 #toasts에 '위치 이동만으로'가 들어간 안내가 보임",
+        "W 레이어의 모든 속성(문구·x·y·글자 크기·영역 너비 등)이 그대로",
+        "data-risky = 1 (여전히 위험)"
+      ]
+    },
+    {
+      "id": "T10",
+      "toggle": "in-steps",
+      "title": "다운로드 이미지 일치",
+      "purpose": "편집용 가이드·경고가 다운로드에 들어가지 않음",
+      "ratio": "9:16",
+      "fixture": "bg-9x16.png",
+      "layers": [
+        { "key": "R1", "text": "일괄 보정 위험 문구 하나", "align": "left", "boxWidth": 500, "x": 20, "y": 200 },
+        { "key": "N", "text": "가운데 정상 문구", "align": "center", "boxWidth": 500, "x": 290, "y": 900 }
+      ],
+      "preconditions": ["빈 캔버스로 시작 → 9:16", "배경 이미지 bg-9x16.png", "R1, N 추가", "#safe-zone-toggle ON", "R1 선택 → #safe-zone과 #safe-zone-warn이 화면에 보임"],
+      "steps": ["PNG 다운로드(가이드 ON)", "#safe-zone-toggle OFF", "PNG 다운로드(가이드 OFF)"],
+      "expected": [
+        "두 파일 모두 1080×1920 PNG",
+        "두 파일의 디코딩한 RGBA 픽셀이 모두 같다",
+        "OFF 상태의 #canvas 픽셀과도 모두 같다(가이드·경고가 출력에 없음)",
+        "다운로드 전후 문서가 같다"
+      ]
+    }
+  ]
+}

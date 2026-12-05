@@ -1,0 +1,25 @@
+{
+ "format": "post-lab-t05/versions",
+ "rule": "커밋 ID는 그 커밋 안에 쓸 수 없으므로 다음 커밋에서 기록한다. 태그로도 확인할 수 있다(git rev-parse <태그>).",
+ "t03Submission": {
+  "tag": "t03-submission",
+  "branch": "main",
+  "commit": "63ac47bc117d73dce47c8e39a86f707e513ab53c",
+  "note": "과제 3 배포본. 바꾸지 않는다."
+ },
+ "v0": {
+  "tag": "t05-v0",
+  "branch": "t05",
+  "commit": null,
+  "note": "사전 준비 완료 버전. AI A가 첫 커밋에서 git rev-parse t05-v0 값을 여기에 적는다."
+ },
+ "a": [],
+ "b": [],
+ "entryFormat": {
+  "tag": "t05-a-1",
+  "commit": "전체 40자리",
+  "at": "ISO 8601",
+  "summary": "무엇이 들어 있는지",
+  "fixedTests": "a-03 (PASS 6/FAIL 4)"
+ }
+}

@@ -1,0 +1,31 @@
+{
+  "format": "post-lab-t05/regression-baseline",
+  "note": "과제 3에서 이어진 기존 회귀 검사(tests/run_tests.py, 60건)의 기준 결과. 과제 5 고정 검사 10개와 섞어 집계하지 않는다.",
+  "command": "python tests/run_tests.py --label t05-precheck",
+  "commit": "63ac47bc117d73dce47c8e39a86f707e513ab53c",
+  "where": "POST-LAB-T05와 같은 커밋을 복제한 임시 폴더(검사 결과 파일이 작업 폴더를 바꾸지 않도록). 앱 코드는 V0와 같다.",
+  "ranAt": "2026-12-05T21:25:37+09:00",
+  "environment": "Microsoft Edge 158.0.4370.45 (headless), Windows (platform.release 값 '10'으로 기록됨)",
+  "connectionRetries": 0,
+  "total": 60,
+  "pass": 59,
+  "fail": 1,
+  "suites": {
+    "edge": { "total": 12, "pass": 11 },
+    "edit": { "total": 17, "pass": 17 },
+    "preview": { "total": 4, "pass": 4 },
+    "crud": { "total": 6, "pass": 6 },
+    "json": { "total": 11, "pass": 11 },
+    "ui": { "total": 6, "pass": 6 },
+    "final": { "total": 4, "pass": 4 }
+  },
+  "knownFailures": [
+    {
+      "suite": "edge",
+      "id": "5",
+      "name": "이모지·복합 이모지",
+      "reason": "Windows 이모지 글꼴에 국기 그림이 없어 🇰🇷이 'KR' 글자로 그려짐. 과제 3부터 이어진 알려진 FAIL이며 앱은 안내를 표시한다. 미리보기와 다운로드는 같다."
+    }
+  ],
+  "rule": "과제 5 작업 뒤 회귀 검사에서 이 1건 외의 FAIL이 생기면 회귀로 본다."
+}
