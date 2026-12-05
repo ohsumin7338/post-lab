@@ -32,6 +32,11 @@
    "tag": "t05-v0-candidate2",
    "commit": "25537df18dc3573d15e0260af961f6521231881e",
    "note": "새 환경 재현 중 설치 실패(greenlet 최신판에 Python 3.9용 Windows 설치 파일 없음)가 확인된 V0 후보. 실험에 쓰지 않는다. t05/PRE_VALIDATION.md 참고."
+  },
+  {
+   "tag": "t05-v0-candidate3",
+   "commit": "9c5adecce4818540b724f6e86e84800b90d4a58c",
+   "note": "최초 요청(5,039자)이 과제 플랫폼 입력 한도 4,000자를 넘던 V0 후보. 실험에 쓰지 않는다. 원문은 t05/archive/INITIAL_REQUEST.candidate3.md, 경위는 t05/PRE_VALIDATION.md 4-6."
   }
  ]
 }

@@ -69,6 +69,17 @@
 - 이 결함이 있던 커밋 `25537df18dc3573d15e0260af961f6521231881e`는 태그 `t05-v0-candidate2`로 보존한다.
 - 해시 목록 재계산과 기준 검사 재실행을 다시 했다.
 
+### 4-6. 최초 요청 길이 (과제 플랫폼 입력 한도)
+
+- **전:** `INITIAL_REQUEST.md`가 5,039자였다. 과제 플랫폼 「A 모델 시작」 기록의 최초 요청 칸은 4,000자까지 받는다.
+- **후:** 같은 요구사항을 3,799자로(줄바꿈을 CRLF로 세어도 3,866자) 다시 썼다. 반복 표현을 줄였고, 그 밖에 바뀐 점은 세 가지다.
+  - 한 본문을 두 작업자에게 똑같이 보내도록, 담당 범위는 `t05/HANDOFF.md` 유무에 따라 EXPERIMENT_PLAN.md 3절에서 고르게 했다. 완료 기준의 `--record b`는 `--record <a|b>`로 바꾸고, 담당 범위 종료와 기능 전체 완료를 나눴다.
+  - 수정 금지 목록에 `t05/EXPERIMENT_PLAN.md`를 넣었다(AGENTS.md와 같게). 조건을 넓힌 것이고 완화한 것은 없다.
+  - 화면 접점 표를 목록으로 바꿨다. 상세 계약은 고정 파일 `FIXED_TESTS.json`의 `uiContract`를 가리킨다.
+- **바꾸지 않은 것:** `FIXED_TESTS.json`(version 2), `tests/`, `fixtures/`, `requirements.txt`, 앱 코드.
+- 이전 V0 `9c5adecce4818540b724f6e86e84800b90d4a58c`는 태그 `t05-v0-candidate3`로, 원문은 `archive/INITIAL_REQUEST.candidate3.md`로 보존한다.
+- 해시 목록 재계산과 기준 검사 재실행을 다시 했다.
+
 ## 5. 미검증
 
 - 실제 안전영역 구현에 대한 PASS 경로(스텁으로만 확인).

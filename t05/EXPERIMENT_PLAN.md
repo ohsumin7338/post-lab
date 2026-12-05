@@ -10,9 +10,10 @@
 | 과제 3 제출본 | 태그 `t03-submission` = `main` = `63ac47bc117d73dce47c8e39a86f707e513ab53c` | 배포된 결과물. 바꾸지 않는다. |
 | **V0** | 태그 `t05-v0` (`t05` 브랜치) | AI A의 시작 버전. 이 계획, 최초 요청, 고정 검사, 기록 양식이 들어 있다. |
 
-- 이전 V0 후보 두 개는 보존만 하고 실험에는 쓰지 않는다.
+- 이전 V0 후보 세 개는 보존만 하고 실험에는 쓰지 않는다.
   - `t05-v0-candidate1` (`15b08edfcb8032bd79c473b81309b0645e102260`): 검사 도구 결함을 고치기 전 버전.
   - `t05-v0-candidate2` (`25537df18dc3573d15e0260af961f6521231881e`): 새 환경 설치가 실패하던 버전(의존 패키지 버전 미고정). 바뀐 내용은 [PRE_VALIDATION.md](PRE_VALIDATION.md)에 있다.
+  - `t05-v0-candidate3` (`9c5adecce4818540b724f6e86e84800b90d4a58c`): 최초 요청이 과제 플랫폼 입력 한도(4,000자)를 넘던 버전. 원문은 [archive/INITIAL_REQUEST.candidate3.md](archive/INITIAL_REQUEST.candidate3.md)에 보존한다(작업 기준 아님).
 - V0의 커밋 ID는 이 커밋 안에 적을 수 없다(자기 해시를 담는 순환 문제). 그래서 커밋 뒤 태그 `t05-v0`로 표시한다.
 - AI A는 자신의 첫 커밋에서 V0 ID를 `versions.json`에 기록한다. 확인은 `git rev-parse t05-v0`로 한다.
 
@@ -115,7 +116,7 @@ AI B는 공식 안내의 무료 AI 사용 조건을 지킨다. 어떤 서비스�
 1. **사용자:** 이 사전 준비 결과를 검토한다.
 2. **사용자:** `POST-LAB-T05` 폴더에서 **새 Claude Code 세션**을 연다.
    - 이 사전 준비 대화의 내용은 전달하지 않는다.
-   - 첫 요청은 "t05/INITIAL_REQUEST.md와 t05/EXPERIMENT_PLAN.md를 읽고 AI A 범위를 진행" 정도로 한다.
+   - 첫 요청은 `t05/INITIAL_REQUEST.md` 본문을 그대로 붙여 보낸다. AI B에게도 같은 본문을 첫 요청으로 보낸다.
    - 보낸 시각을 기록한다.
 3. **AI A:**
    - 시작 시 `python t05/tests/verify_fixed.py`로 무결성을 확인한다.
