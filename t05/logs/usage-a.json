@@ -6,17 +6,32 @@
   "maxMinutes": 45,
   "maxUserRequests": 8
  },
- "service": null,
- "model": null,
+ "service": "Claude Code (Claude 데스크톱 앱 Code 탭)",
+ "model": "claude-opus-5-5",
  "plan": null,
  "freeTierConfirmed": null,
  "startedAt": null,
  "endedAt": null,
  "minutes": null,
- "requests": [],
+ "requests": [
+  {
+   "n": 1,
+   "sentAt": null,
+   "summary": "\"새 세션\" — 작업 지시 없음. 요청 수 포함 여부는 사용자가 정한다"
+  },
+  {
+   "n": 2,
+   "sentAt": null,
+   "summary": "t05/INITIAL_REQUEST.md 본문(최초 개발 요청)"
+  }
+ ],
  "requestCount": null,
- "stoppedBy": null,
+ "stoppedBy": "planned",
  "overLimit": null,
- "notes": [],
+ "notes": [
+  "A가 관측한 시스템 시계(date 명령): 무결성 확인 직후 2026-12-05T23:15:59+09:00, 공식 회차 a-01 종료 직후 23:19:23, 인수인계 작성 시작 무렵 23:23:45. 요청 전송·응답 종료 시각이 아니므로 startedAt/endedAt에는 넣지 않았다.",
+  "실험 규칙과 달리 --label a-dev1로 고정 검사 10개 전체를 한 번 확인 실행했다(회차 아님, 결과 파일 보존).",
+  "startedAt, endedAt, minutes, requestCount, overLimit은 사용자가 화면 시계와 대화 기록으로 채운다."
+ ],
  "howToRecord": "실제로 관측한 값만 쓴다. 시각은 ISO 8601(+09:00). requests에는 사용자 메시지 1개마다 {n, sentAt, summary}를 넣는다. 도구 호출은 세지 않는다. stoppedBy: 'planned'|'time'|'requests'|'other'."
 }

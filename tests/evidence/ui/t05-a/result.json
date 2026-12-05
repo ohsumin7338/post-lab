@@ -1,0 +1,344 @@
+{
+ "suite": "ui",
+ "label": "t05-a",
+ "ranAt": "2026-12-05T23:23:11+09:00",
+ "environment": "Microsoft Edge 158.0.4370.61 (headless), Windows 10",
+ "connectionRetries": 0,
+ "results": [
+  {
+   "id": "U-1366",
+   "name": "1366×768 화면 배치",
+   "criteria": [
+    "T03-C03"
+   ],
+   "input": "첫 화면과 패널 7개",
+   "method": "가로 넘침과 캔버스 위치 측정",
+   "expected": "넘치는 영역이 없고 캔버스 전체가 보인다",
+   "observed": [
+    {
+     "check": "가로 넘침 없음",
+     "ok": true,
+     "value": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "check": "캔버스 전체가 창 안",
+     "ok": true,
+     "value": {
+      "x": 423,
+      "y": 134,
+      "width": 572,
+      "height": 572
+     }
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "ui/t05-a/1366-designs.png",
+    "ui/t05-a/1366-images.png",
+    "ui/t05-a/1366-texts.png",
+    "ui/t05-a/1366-shapes.png",
+    "ui/t05-a/1366-background.png",
+    "ui/t05-a/1366-templates.png",
+    "ui/t05-a/1366-layers.png"
+   ]
+  },
+  {
+   "id": "U-1920",
+   "name": "1920×1080 화면 배치",
+   "criteria": [],
+   "input": "첫 화면과 패널 7개",
+   "method": "가로 넘침과 캔버스 위치 측정",
+   "expected": "넘치는 영역이 없고 캔버스 전체가 보인다",
+   "observed": [
+    {
+     "check": "가로 넘침 없음",
+     "ok": true,
+     "value": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "check": "캔버스 전체가 창 안",
+     "ok": true,
+     "value": {
+      "x": 555,
+      "y": 134,
+      "width": 884,
+      "height": 884
+     }
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "ui/t05-a/1920-designs.png",
+    "ui/t05-a/1920-images.png",
+    "ui/t05-a/1920-texts.png",
+    "ui/t05-a/1920-shapes.png",
+    "ui/t05-a/1920-background.png",
+    "ui/t05-a/1920-templates.png",
+    "ui/t05-a/1920-layers.png"
+   ]
+  },
+  {
+   "id": "U-1024",
+   "name": "1024×768 화면 배치",
+   "criteria": [],
+   "input": "첫 화면과 패널 7개",
+   "method": "가로 넘침과 캔버스 위치 측정",
+   "expected": "넘치는 영역이 없고 캔버스 전체가 보인다",
+   "observed": [
+    {
+     "check": "가로 넘침 없음",
+     "ok": true,
+     "value": [
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false,
+      false
+     ]
+    },
+    {
+     "check": "캔버스 전체가 창 안",
+     "ok": true,
+     "value": {
+      "x": 328,
+      "y": 244,
+      "width": 400,
+      "height": 400
+     }
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "ui/t05-a/1024-designs.png",
+    "ui/t05-a/1024-images.png",
+    "ui/t05-a/1024-texts.png",
+    "ui/t05-a/1024-shapes.png",
+    "ui/t05-a/1024-background.png",
+    "ui/t05-a/1024-templates.png",
+    "ui/t05-a/1024-layers.png"
+   ]
+  },
+  {
+   "id": "U-buttons",
+   "name": "모든 버튼 동작",
+   "criteria": [],
+   "input": "보이는 버튼 130개(상단·캔버스·패널 7개·속성)",
+   "method": "하나씩 눌러 문서·화면·파일 창·다운로드 변화를 확인",
+   "expected": "눌러도 반응이 없는 버튼이 없다",
+   "observed": [
+    {
+     "check": "반응 없는 버튼 0개",
+     "ok": true,
+     "value": []
+    },
+    {
+     "check": "콘솔 오류 없음",
+     "ok": true,
+     "value": []
+    }
+   ],
+   "status": "PASS",
+   "evidence": []
+  },
+  {
+   "id": "U-keyboard",
+   "name": "키보드 사용",
+   "criteria": [],
+   "input": "Tab, 방향키, Ctrl+D/S/Z, Delete, Esc",
+   "method": "초점 이동과 결과 확인",
+   "expected": "주요 메뉴·속성·캔버스를 키보드로 쓸 수 있다",
+   "observed": [
+    {
+     "check": "Tab으로 주요 메뉴 도달",
+     "ok": true,
+     "value": [
+      "",
+      "background",
+      "canvas",
+      "delete-layer",
+      "designs",
+      "download",
+      "f1",
+      "f2",
+      "f3",
+      "f4",
+      "images",
+      "layers",
+      "project-name",
+      "prop-text",
+      "quick-image",
+      "quick-text",
+      "safe-zone-toggle",
+      "save",
+      "shapes",
+      "start-blank",
+      "templates",
+      "texts",
+      "zoom-fit",
+      "zoom-in",
+      "zoom-out"
+     ]
+    },
+    {
+     "check": "방향키 1px·Shift 10px",
+     "ok": true,
+     "value": [
+      1,
+      10
+     ]
+    },
+    {
+     "check": "복제와 삭제",
+     "ok": true,
+     "value": [
+      10,
+      9
+     ]
+    },
+    {
+     "check": "Ctrl+S 저장 창, Esc로 닫기",
+     "ok": true,
+     "value": null
+    },
+    {
+     "check": "문구 추가 뒤 바로 입력 가능",
+     "ok": true,
+     "value": [
+      "prop-text",
+      "키보드로 입력"
+     ]
+    },
+    {
+     "check": "콘솔 오류 없음",
+     "ok": true,
+     "value": []
+    }
+   ],
+   "status": "PASS",
+   "evidence": []
+  },
+  {
+   "id": "U-designs",
+   "name": "기본 제공 디자인 6종",
+   "criteria": [],
+   "input": "왼쪽 목록에서 차례로 선택",
+   "method": "열고 PNG로 내려받아 확인",
+   "expected": "6종 모두 열리고 편집 가능한 레이어로 구성된다",
+   "observed": [
+    {
+     "check": "recruit 열기·다운로드, 넘친 문구 없음",
+     "ok": true,
+     "value": [
+      [
+       1080,
+       1080
+      ],
+      []
+     ]
+    },
+    {
+     "check": "event 열기·다운로드, 넘친 문구 없음",
+     "ok": true,
+     "value": [
+      [
+       1080,
+       1350
+      ],
+      []
+     ]
+    },
+    {
+     "check": "quote 열기·다운로드, 넘친 문구 없음",
+     "ok": true,
+     "value": [
+      [
+       1080,
+       1080
+      ],
+      []
+     ]
+    },
+    {
+     "check": "insight 열기·다운로드, 넘친 문구 없음",
+     "ok": true,
+     "value": [
+      [
+       1080,
+       1350
+      ],
+      []
+     ]
+    },
+    {
+     "check": "schedule 열기·다운로드, 넘친 문구 없음",
+     "ok": true,
+     "value": [
+      [
+       1080,
+       1080
+      ],
+      []
+     ]
+    },
+    {
+     "check": "story 열기·다운로드, 넘친 문구 없음",
+     "ok": true,
+     "value": [
+      [
+       1080,
+       1920
+      ],
+      []
+     ]
+    },
+    {
+     "check": "콘솔 오류 없음",
+     "ok": true,
+     "value": []
+    }
+   ],
+   "status": "PASS",
+   "evidence": [
+    "ui/t05-a/design-recruit.png",
+    "ui/t05-a/design-event.png",
+    "ui/t05-a/design-quote.png",
+    "ui/t05-a/design-insight.png",
+    "ui/t05-a/design-schedule.png",
+    "ui/t05-a/design-story.png"
+   ]
+  }
+ ]
+}

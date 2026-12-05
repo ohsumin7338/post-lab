@@ -2,12 +2,32 @@
  "format": "post-lab-t05/ai-results",
  "ai": "A",
  "definition": "공식 회차 = run_fixed_tests.py --record로 10개를 모두 실행하고 무결성이 일치한 회차. 오류 회차 = 공식 회차 중 FAIL이 하나 이상 있었던 회차 수.",
- "rounds": [],
+ "rounds": [
+  {
+   "round": 1,
+   "file": "t05/results/runs/a-01.json",
+   "startedAt": "2026-12-05T23:18:29+09:00",
+   "commit": "0d9ae0d4b96ced0d97fe00cf11a7cc085d934cde",
+   "dirty": false,
+   "integrityOk": true,
+   "v0Commit": "fa9274193b9c5a01c9d49a87fb5ecbf81668ff14",
+   "official": true,
+   "pass": 7,
+   "fail": 3,
+   "notRun": 0,
+   "failedIds": [
+    "T07",
+    "T08",
+    "T09"
+   ],
+   "hasFail": true
+  }
+ ],
  "summary": {
-  "officialRounds": null,
-  "errorRounds": null,
-  "lastOfficial": null,
-  "allPassInLastOfficial": null
+  "officialRounds": 1,
+  "errorRounds": 1,
+  "lastOfficial": 1,
+  "allPassInLastOfficial": false
  },
  "regression": [],
  "regressionHowTo": "기존 회귀 검사(tests/run_tests.py) 결과를 {at, commit, label, total, pass, fail, newFailures}로 따로 적는다. 알려진 FAIL(edge 5)은 newFailures에 넣지 않는다."

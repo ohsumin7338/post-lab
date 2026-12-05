@@ -1,5 +1,42 @@
 {
  "format": "post-lab-t05/timeline",
  "howToRecord": "실제로 일어난 일만 시간순으로 {at, who, event, ref}를 추가한다. who: 'user'|'A'|'B'. ref에는 관련 커밋·태그·파일을 적는다.",
- "events": []
+ "events": [
+  {
+   "at": "2026-12-05T23:15:59+09:00",
+   "who": "A",
+   "event": "verify_fixed.py 무결성 일치 확인",
+   "ref": "t05-v0"
+  },
+  {
+   "at": null,
+   "who": "A",
+   "event": "고정 검사 확인 실행(회차 아님) PASS 7 / FAIL 3",
+   "ref": "t05/results/runs/a-dev1.json"
+  },
+  {
+   "at": "2026-12-05T23:18:21+09:00",
+   "who": "A",
+   "event": "A 범위 구현 커밋, 태그 t05-a-1",
+   "ref": "t05-a-1 0d9ae0d4b96ced0d97fe00cf11a7cc085d934cde"
+  },
+  {
+   "at": "2026-12-05T23:19:23+09:00",
+   "who": "A",
+   "event": "공식 회차 a-01 PASS 7 / FAIL 3(T07~T09, B 범위), 오류 회차 1",
+   "ref": "t05/results/runs/a-01.json"
+  },
+  {
+   "at": null,
+   "who": "A",
+   "event": "기존 회귀 검사 60건: 59 PASS, 알려진 FAIL 1(edge 5)",
+   "ref": "tests/evidence/*/t05-a/"
+  },
+  {
+   "at": null,
+   "who": "A",
+   "event": "인수인계 문서 작성, 태그 t05-a-final, 계획적 종료",
+   "ref": "t05/HANDOFF.md"
+  }
+ ]
 }

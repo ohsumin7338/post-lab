@@ -13,7 +13,22 @@
   "commit": "fa9274193b9c5a01c9d49a87fb5ecbf81668ff14",
   "note": "사전 준비 완료 버전. AI A가 첫 커밋에서 git rev-parse t05-v0 값을 여기에 적는다."
  },
- "a": [],
+ "a": [
+  {
+   "tag": "t05-a-1",
+   "commit": "0d9ae0d4b96ced0d97fe00cf11a7cc085d934cde",
+   "at": "2026-12-05T23:18:21+09:00",
+   "summary": "안전영역 좌표·가이드 ON/OFF·렌더링 경계 검사·이탈 경고·실시간 검사(자동 보정 제외)",
+   "fixedTests": "a-01 (PASS 7/FAIL 3)"
+  },
+  {
+   "tag": "t05-a-final",
+   "commit": null,
+   "at": null,
+   "summary": "t05-a-1 코드 + 인수인계 문서·기록. 커밋 ID는 git rev-parse t05-a-final^{commit}",
+   "fixedTests": "코드 변경 없음(a-01과 같은 코드)"
+  }
+ ],
  "b": [],
  "entryFormat": {
   "tag": "t05-a-1",

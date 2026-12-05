@@ -1,0 +1,200 @@
+{
+ "suite": "final",
+ "label": "t05-a",
+ "ranAt": "2026-12-05T23:23:21+09:00",
+ "environment": "Microsoft Edge 158.0.4370.61 (headless), Windows 10",
+ "connectionRetries": 0,
+ "results": [
+  {
+   "id": "F-1_recruit_1x1",
+   "name": "완성 이미지 1_recruit_1x1.png",
+   "criteria": [
+    "T03-C25",
+    "T03-C26",
+    "T03-C28"
+   ],
+   "input": "examples/1_recruit_1x1.png (새로운 도전, 함께 시작해요.)",
+   "method": "파일을 디코딩해 열고, 브라우저에서도 열고, 같은 JSON의 미리보기 픽셀과 비교, 파일 바이트에서 메타데이터 검색",
+   "expected": "정상적으로 열리고 크기가 맞으며 위치 정보가 없다",
+   "observed": [
+    {
+     "check": "전체 디코딩 성공",
+     "ok": true,
+     "value": "(1080, 1080) PNG 115,414B"
+    },
+    {
+     "check": "브라우저에서 열림",
+     "ok": true,
+     "value": [
+      1080,
+      1080
+     ]
+    },
+    {
+     "check": "편집기 미리보기와 다른 픽셀 0개",
+     "ok": true,
+     "value": 0
+    },
+    {
+     "check": "메타데이터 0건",
+     "ok": true,
+     "value": []
+    },
+    {
+     "check": "사용 권한 기록 있음",
+     "ok": true,
+     "value": [
+      {
+       "kind": "ai",
+       "source": "",
+       "note": "Claude Code가 tools/make_art.py 코드로 그린 그림. 외부 원본 없음"
+      }
+     ]
+    }
+   ],
+   "status": "PASS",
+   "evidence": []
+  },
+  {
+   "id": "F-2_event_4x5",
+   "name": "완성 이미지 2_event_4x5.png",
+   "criteria": [
+    "T03-C25",
+    "T03-C26",
+    "T03-C28"
+   ],
+   "input": "examples/2_event_4x5.png (작은 아이디어가 만드는 큰 변화.)",
+   "method": "파일을 디코딩해 열고, 브라우저에서도 열고, 같은 JSON의 미리보기 픽셀과 비교, 파일 바이트에서 메타데이터 검색",
+   "expected": "정상적으로 열리고 크기가 맞으며 위치 정보가 없다",
+   "observed": [
+    {
+     "check": "전체 디코딩 성공",
+     "ok": true,
+     "value": "(1080, 1350) PNG 226,403B"
+    },
+    {
+     "check": "브라우저에서 열림",
+     "ok": true,
+     "value": [
+      1080,
+      1350
+     ]
+    },
+    {
+     "check": "편집기 미리보기와 다른 픽셀 0개",
+     "ok": true,
+     "value": 0
+    },
+    {
+     "check": "메타데이터 0건",
+     "ok": true,
+     "value": []
+    },
+    {
+     "check": "사용 권한 기록 있음",
+     "ok": true,
+     "value": [
+      {
+       "kind": "ai",
+       "source": "",
+       "note": "Claude Code가 tools/make_art.py 코드로 그린 그림. 외부 원본 없음"
+      }
+     ]
+    }
+   ],
+   "status": "PASS",
+   "evidence": []
+  },
+  {
+   "id": "F-3_story_9x16",
+   "name": "완성 이미지 3_story_9x16.png",
+   "criteria": [
+    "T03-C25",
+    "T03-C26",
+    "T03-C28"
+   ],
+   "input": "examples/3_story_9x16.png (오늘의 기록이 내일의 성장을 만든다.)",
+   "method": "파일을 디코딩해 열고, 브라우저에서도 열고, 같은 JSON의 미리보기 픽셀과 비교, 파일 바이트에서 메타데이터 검색",
+   "expected": "정상적으로 열리고 크기가 맞으며 위치 정보가 없다",
+   "observed": [
+    {
+     "check": "전체 디코딩 성공",
+     "ok": true,
+     "value": "(1080, 1920) PNG 308,197B"
+    },
+    {
+     "check": "브라우저에서 열림",
+     "ok": true,
+     "value": [
+      1080,
+      1920
+     ]
+    },
+    {
+     "check": "편집기 미리보기와 다른 픽셀 0개",
+     "ok": true,
+     "value": 0
+    },
+    {
+     "check": "메타데이터 0건",
+     "ok": true,
+     "value": []
+    },
+    {
+     "check": "사용 권한 기록 있음",
+     "ok": true,
+     "value": [
+      {
+       "kind": "ai",
+       "source": "",
+       "note": "Claude Code가 tools/make_art.py 코드로 그린 그림. 외부 원본 없음"
+      }
+     ]
+    }
+   ],
+   "status": "PASS",
+   "evidence": []
+  },
+  {
+   "id": "F-diff",
+   "name": "세 이미지의 문구와 비율이 서로 다름",
+   "criteria": [
+    "T03-C25"
+   ],
+   "input": "위 세 파일",
+   "method": "문구와 크기 비교",
+   "expected": "모두 다르다",
+   "observed": [
+    {
+     "check": "문구 3종",
+     "ok": true,
+     "value": [
+      "새로운 도전, 함께 시작해요.",
+      "작은 아이디어가 만드는 큰 변화.",
+      "오늘의 기록이 내일의 성장을 만든다."
+     ]
+    },
+    {
+     "check": "비율 3종",
+     "ok": true,
+     "value": [
+      [
+       1080,
+       1080
+      ],
+      [
+       1080,
+       1350
+      ],
+      [
+       1080,
+       1920
+      ]
+     ]
+    }
+   ],
+   "status": "PASS",
+   "evidence": []
+  }
+ ]
+}
