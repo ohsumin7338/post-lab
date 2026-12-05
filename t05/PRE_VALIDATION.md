@@ -61,6 +61,14 @@
 - 이전 V0 후보 `15b08edfcb8032bd79c473b81309b0645e102260`은 태그 `t05-v0-candidate1`로 보존한다(`versions.json`의 `v0Candidates`). 실험에는 쓰지 않는다.
 - 해시 목록을 다시 계산하고 기준 검사(`results/baseline.json`)를 다시 실행했다.
 
+### 4-5. 새 환경에서 설치 실패 (의존 패키지 버전 미고정)
+
+- **전:** `requirements.txt`에 `playwright`, `pillow`, `numpy`만 고정했다. playwright가 끌어오는 `greenlet`은 범위(`>=3.1.1,<4`)로만 정해져 있었다.
+- **후:** 검증에 쓴 환경과 같은 버전으로 `greenlet==3.2.4`, `pyee==13.0.1`, `typing_extensions==4.16.0`을 추가로 고정했다.
+- **이유:** README 절차대로 새 복제본에서 `.venv`를 만들고 설치하자 최신 `greenlet 3.2.5`가 선택되었고, Python 3.9용 Windows 설치 파일(wheel)이 없어 빌드에 실패했다. pip를 최신으로 올려도 같았다. 고정 후에는 기본 pip(20.2.3)로도 설치되었다.
+- 이 결함이 있던 커밋 `25537df18dc3573d15e0260af961f6521231881e`는 태그 `t05-v0-candidate2`로 보존한다.
+- 해시 목록 재계산과 기준 검사 재실행을 다시 했다.
+
 ## 5. 미검증
 
 - 실제 안전영역 구현에 대한 PASS 경로(스텁으로만 확인).

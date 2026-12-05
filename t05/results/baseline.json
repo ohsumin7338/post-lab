@@ -1,22 +1,18 @@
 {
  "format": "post-lab-t05/fixed-test-run",
  "label": "baseline",
- "startedAt": "2026-12-05T22:15:07+09:00",
- "finishedAt": "2026-12-05T22:16:01+09:00",
+ "startedAt": "2026-12-05T22:19:46+09:00",
+ "finishedAt": "2026-12-05T22:20:40+09:00",
  "git": {
-  "commit": "15b08edfcb8032bd79c473b81309b0645e102260",
+  "commit": "25537df18dc3573d15e0260af961f6521231881e",
   "branch": "t05",
   "dirty": true,
   "dirtyFiles": [
    "t05/EXPERIMENT_PLAN.md",
-   "t05/FIXED_TESTS.json",
    "t05/FIXED_TESTS.sha256",
-   "t05/README.md",
-   "t05/tests/fixed_harness.py",
-   "t05/tests/run_fixed_tests.py",
-   "t05/tests/verify_fixed.py",
-   "t05/versions.json",
-   "t05/PRE_VALIDATION.md"
+   "t05/PRE_VALIDATION.md",
+   "t05/requirements.txt",
+   "t05/versions.json"
   ]
  },
  "environment": "Microsoft Edge 158.0.4370.45 (headless), Windows 10, Python 3.9.2",
@@ -45,7 +41,7 @@
    "status": "FAIL",
    "reason": "[기능] 안전영역 토글(#safe-zone-toggle)가 화면에 없음",
    "phase": "기능",
-   "seconds": 7.7,
+   "seconds": 8.6,
    "checks": [
     {
      "check": "[준비] 처음에는 가이드가 보이지 않음",
@@ -75,7 +71,7 @@
    "status": "FAIL",
    "reason": "[기능] 안전영역 토글(#safe-zone-toggle)가 화면에 없음",
    "phase": "기능",
-   "seconds": 4.1,
+   "seconds": 4.3,
    "checks": [],
    "evidence": [
     "t05/results/evidence/baseline/T03-fail.png"
@@ -99,7 +95,7 @@
    "status": "FAIL",
    "reason": "[기능] 안전영역 토글(#safe-zone-toggle)가 화면에 없음",
    "phase": "기능",
-   "seconds": 6.3,
+   "seconds": 5.5,
    "checks": [
     {
      "check": "[준비] A 렌더링 경계 left = 54",
@@ -132,7 +128,7 @@
    "status": "FAIL",
    "reason": "[기능] 안전영역 토글(#safe-zone-toggle)가 화면에 없음",
    "phase": "기능",
-   "seconds": 4.1,
+   "seconds": 4.0,
    "checks": [],
    "evidence": [
     "t05/results/evidence/baseline/T06-fail.png"
@@ -144,7 +140,7 @@
    "status": "FAIL",
    "reason": "[기능] 안전영역 토글(#safe-zone-toggle)가 화면에 없음",
    "phase": "기능",
-   "seconds": 4.2,
+   "seconds": 4.0,
    "checks": [],
    "evidence": [
     "t05/results/evidence/baseline/T07-fail.png"
@@ -156,7 +152,7 @@
    "status": "FAIL",
    "reason": "[기능] 안전영역 토글(#safe-zone-toggle)가 화면에 없음",
    "phase": "기능",
-   "seconds": 6.5,
+   "seconds": 6.1,
    "checks": [
     {
      "check": "[준비] R1 렌더링 경계 left = 20",
@@ -189,7 +185,7 @@
    "status": "FAIL",
    "reason": "[기능] 안전영역 토글(#safe-zone-toggle)가 화면에 없음",
    "phase": "기능",
-   "seconds": 4.8,
+   "seconds": 4.7,
    "checks": [
     {
      "check": "[준비] W 렌더링 경계 left = 20",
@@ -222,7 +218,7 @@
    "status": "FAIL",
    "reason": "[기능] 안전영역 토글(#safe-zone-toggle)가 화면에 없음",
    "phase": "기능",
-   "seconds": 6.0,
+   "seconds": 5.6,
    "checks": [],
    "evidence": [
     "t05/results/evidence/baseline/T10-fail.png"
