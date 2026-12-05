@@ -21,5 +21,12 @@
   "at": "ISO 8601",
   "summary": "무엇이 들어 있는지",
   "fixedTests": "a-03 (PASS 6/FAIL 4)"
- }
+ },
+ "v0Candidates": [
+  {
+   "tag": "t05-v0-candidate1",
+   "commit": "15b08edfcb8032bd79c473b81309b0645e102260",
+   "note": "검사 도구 결함 수정 전 V0 후보. 실험에 쓰지 않는다. t05/PRE_VALIDATION.md 참고."
+  }
+ ]
 }

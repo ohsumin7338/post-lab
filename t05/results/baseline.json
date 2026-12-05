@@ -1,38 +1,33 @@
 {
  "format": "post-lab-t05/fixed-test-run",
  "label": "baseline",
- "startedAt": "2026-12-05T21:49:42+09:00",
- "finishedAt": "2026-12-05T21:50:35+09:00",
+ "startedAt": "2026-12-05T22:15:07+09:00",
+ "finishedAt": "2026-12-05T22:16:01+09:00",
  "git": {
-  "commit": "63ac47bc117d73dce47c8e39a86f707e513ab53c",
+  "commit": "15b08edfcb8032bd79c473b81309b0645e102260",
   "branch": "t05",
   "dirty": true,
   "dirtyFiles": [
-   ".vercelignore",
-   "CLAUDE.md",
-   ".gitattributes",
-   "AGENTS.md",
    "t05/EXPERIMENT_PLAN.md",
    "t05/FIXED_TESTS.json",
    "t05/FIXED_TESTS.sha256",
-   "t05/INITIAL_REQUEST.md",
    "t05/README.md",
-   "t05/fixtures/bg-9x16.png",
-   "t05/logs/timeline.json",
-   "t05/logs/usage-a.json",
-   "t05/logs/usage-b.json",
-   "t05/requirements.txt",
    "t05/tests/fixed_harness.py",
-   "t05/tests/make_fixture.py",
    "t05/tests/run_fixed_tests.py",
    "t05/tests/verify_fixed.py",
-   "t05/versions.json"
+   "t05/versions.json",
+   "t05/PRE_VALIDATION.md"
   ]
  },
  "environment": "Microsoft Edge 158.0.4370.45 (headless), Windows 10, Python 3.9.2",
  "integrity": {
   "ok": true,
   "checked": 9,
+  "v0": {
+   "tag": "t05-v0",
+   "commit": null,
+   "state": "태그 없음"
+  },
   "mismatch": []
  },
  "complete": true,
@@ -50,7 +45,7 @@
    "status": "FAIL",
    "reason": "[기능] 안전영역 토글(#safe-zone-toggle)가 화면에 없음",
    "phase": "기능",
-   "seconds": 7.9,
+   "seconds": 7.7,
    "checks": [
     {
      "check": "[준비] 처음에는 가이드가 보이지 않음",
@@ -80,7 +75,7 @@
    "status": "FAIL",
    "reason": "[기능] 안전영역 토글(#safe-zone-toggle)가 화면에 없음",
    "phase": "기능",
-   "seconds": 4.3,
+   "seconds": 4.1,
    "checks": [],
    "evidence": [
     "t05/results/evidence/baseline/T03-fail.png"
@@ -104,7 +99,7 @@
    "status": "FAIL",
    "reason": "[기능] 안전영역 토글(#safe-zone-toggle)가 화면에 없음",
    "phase": "기능",
-   "seconds": 5.6,
+   "seconds": 6.3,
    "checks": [
     {
      "check": "[준비] A 렌더링 경계 left = 54",
@@ -137,7 +132,7 @@
    "status": "FAIL",
    "reason": "[기능] 안전영역 토글(#safe-zone-toggle)가 화면에 없음",
    "phase": "기능",
-   "seconds": 4.4,
+   "seconds": 4.1,
    "checks": [],
    "evidence": [
     "t05/results/evidence/baseline/T06-fail.png"
@@ -149,7 +144,7 @@
    "status": "FAIL",
    "reason": "[기능] 안전영역 토글(#safe-zone-toggle)가 화면에 없음",
    "phase": "기능",
-   "seconds": 4.0,
+   "seconds": 4.2,
    "checks": [],
    "evidence": [
     "t05/results/evidence/baseline/T07-fail.png"

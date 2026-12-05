@@ -258,6 +258,19 @@ def t10(ed, c):
     same_px = ra.shape == px.shape and np.array_equal(ra, px)
     c.check("다운로드 = OFF 상태 캔버스 픽셀", same_px, None if same_px else int((ra != px).any(axis=2).sum()) if ra.shape == px.shape else "크기 다름")
     c.check("다운로드 전후 문서 같음", ed.doc() == doc0)
+    # 가이드가 ON·OFF와 상관없이 출력에 그려지는 경우도 잡는다: 안전영역 경계선 주변 띠(±4px)에서
+    # 문구가 없는 곳은 배경 fixture와 픽셀이 같아야 한다(1080×1920 이미지를 1:1로 깔았으므로).
+    z = SPEC["safeZones"]["9:16"]
+    band = np.zeros((H, W), bool)
+    for v in (z["top"], z["bottom"]):
+        band[v - 4:v + 5, :] = True
+    for v in (z["left"], z["right"]):
+        band[:, v - 4:v + 5] = True
+    for e in ed.extents():
+        band[max(0, int(e["top"]) - 6):int(e["bottom"]) + 7, max(0, int(e["left"]) - 6):int(e["right"]) + 7] = False
+    bg = np.asarray(Image.open(FIX / c.t["fixture"]).convert("RGBA"))
+    bad = int((ra[band] != bg[band]).any(axis=1).sum()) if ra.shape == bg.shape else -1
+    c.check("안전영역 경계선 주변(문구 제외)이 배경 이미지와 같음 = 가이드가 출력에 없음", bad == 0, f"다른 픽셀 {bad} / {int(band.sum())}")
 
 
 RUN = {"T01": t01, "T02": zone_test, "T03": zone_test, "T04": zone_test, "T05": t05, "T06": t06, "T07": t07, "T08": t08, "T09": t09, "T10": t10}
@@ -305,7 +318,9 @@ def main():
     out.parent.mkdir(parents=True, exist_ok=True)
 
     integrity = verify(quiet=True)
-    print(f"고정 검사 무결성: {'일치' if integrity['ok'] else '불일치 → 이 실행은 공식 회차로 인정되지 않음'}")
+    integrity_ok = integrity["ok"] and integrity["v0"]["state"] == "일치"
+    print(f"고정 검사 무결성: {'일치' if integrity_ok else '불일치 → 이 실행은 공식 회차로 인정되지 않음'}"
+          f" (V0 태그 {integrity['v0']['tag']}: {integrity['v0']['state']}{', ' + integrity['v0']['commit'] if integrity['v0']['commit'] else ''})")
     for bad in integrity["mismatch"]:
         print(f"  ✗ {bad}")
 
@@ -332,8 +347,9 @@ def main():
                 status, reason = "FAIL", f"[{c.phase}] {e}"
             except Precondition as e:
                 status, reason = "FAIL", f"[준비] 기존 기능으로 만든 준비 상태가 정의와 다름: {e}"
-            except Exception as e:  # noqa: BLE001
-                status, reason = "FAIL", f"[{c.phase}] 검사 중 오류: {type(e).__name__}: {str(e).splitlines()[0][:300]}"
+            except Exception as e:  # noqa: BLE001  예외는 그 검사만 FAIL로 만들고 다음 검사로 넘어간다
+                first = (str(e).splitlines() or [""])[0][:300]
+                status, reason = "FAIL", f"[{c.phase}] 검사 중 오류: {type(e).__name__}: {first}"
                 c.check("검사 중 예외 없음", False, traceback.format_exc(limit=3)[-1500:])
             if ed is not None:
                 if status == "FAIL":
@@ -343,7 +359,10 @@ def main():
                         pass
                 if ed.console:
                     c.checks.append({"check": "(참고) 콘솔 오류", "ok": True, "value": ed.console[:5]})
-                ed.close()
+                try:
+                    ed.close()
+                except Exception:  # noqa: BLE001
+                    pass
             if not c.checks and status == "PASS":  # 아무것도 확인하지 않은 PASS는 없다
                 status, reason = "FAIL", "확인한 항목이 없음"
             rows.append({"id": t["id"], "title": t["title"], "status": status, "reason": reason, "phase": c.phase,
@@ -361,7 +380,7 @@ def main():
         "environment": env,
         "integrity": integrity,
         "complete": complete,
-        "officialRound": bool(args.record) and complete and integrity["ok"],
+        "officialRound": bool(args.record) and complete and integrity_ok,
         "counts": counts,
         "hasFail": counts["FAIL"] > 0,
         "results": rows,
@@ -372,7 +391,7 @@ def main():
     if args.record:
         book["rounds"].append({
             "round": n, "file": out.relative_to(ROOT).as_posix(), "startedAt": result["startedAt"], "commit": result["git"]["commit"],
-            "dirty": result["git"]["dirty"], "integrityOk": integrity["ok"], "official": result["officialRound"],
+            "dirty": result["git"]["dirty"], "integrityOk": integrity_ok, "v0Commit": integrity["v0"]["commit"], "official": result["officialRound"],
             "pass": counts["PASS"], "fail": counts["FAIL"], "notRun": counts["NOT_RUN"],
             "failedIds": [r["id"] for r in rows if r["status"] == "FAIL"], "hasFail": result["hasFail"],
         })

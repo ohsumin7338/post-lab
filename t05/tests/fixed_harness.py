@@ -128,10 +128,16 @@ class Editor:
         return self.page.evaluate(_EXTENTS_JS)
 
     def extent_of(self, text):
-        return next(e for e in self.extents() if e["text"] == text)
+        e = next((e for e in self.extents() if e["text"] == text), None)
+        if e is None:
+            raise LookupError(f"문구 레이어가 없음: {text}")
+        return e
 
     def layer_of(self, text):
-        return next(l for l in self.doc()["layers"] if l.get("type") == "text" and l.get("text") == text)
+        layer = next((l for l in self.doc()["layers"] if l.get("type") == "text" and l.get("text") == text), None)
+        if layer is None:
+            raise LookupError(f"문구 레이어가 없음: {text}")
+        return layer
 
     def canvas_pixels(self):
         return base64.b64decode(self.page.evaluate("""() => { const c = document.querySelector('#canvas');

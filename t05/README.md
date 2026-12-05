@@ -68,6 +68,8 @@ git diff --stat t05-v0 -- t05/FIXED_TESTS.json t05/FIXED_TESTS.sha256 t05/INITIA
 ```
 
 - 두 번째 명령은 출력이 없어야 한다.
+- `verify_fixed.py`와 실행기는 두 가지를 모두 대조한다: 해시 목록, 그리고 Git 태그 `t05-v0` 안의 같은 파일. 태그가 없거나 내용이 다르면 그 실행은 공식 회차가 아니다. 저장소를 다른 곳으로 넘길 때는 태그도 함께 넘긴다.
+- `git rev-parse t05-v0`가 과제 플랫폼에 등록한 V0 커밋 ID와 같은지도 확인한다.
 - `.gitattributes`가 `t05/` 아래 텍스트 파일을 항상 LF로 받게 한다. 그래서 Windows에서 새로 복제해도 해시가 같다.
 
 ## 4. 기존 회귀 검사 60건 (별도 집계)
